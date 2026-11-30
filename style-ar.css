@@ -35,8 +35,17 @@ p, .q-body, .fb-body p { text-wrap: pretty; }
 [data-sid="q2"] .q-opt, [data-sid="q7"] .q-opt, [data-sid="q8"] .q-opt { font-size: 42px; line-height: 52px; }
 [data-sid="q2"] .q-body, [data-sid="q7"] .q-body, [data-sid="q8"] .q-body, [data-sid="q2"] .q-instruction, [data-sid="q7"] .q-instruction, [data-sid="q8"] .q-instruction { line-height: 55px; }
 [data-sid="q2"] .q-mark, [data-sid="q7"] .q-mark, [data-sid="q8"] .q-mark { margin-top: 14px; }
-[data-sid="q2"] .q-body, [data-sid="q4"] .q-body { white-space: normal; }
-[data-sid="q2"] .reopen-btn { font-size: 20px; line-height: 24px; padding: 0 34px; }
+/* v9 (2026-11-30): the Q7 question is two lines now; slightly smaller type keeps the last answer above the feedback panel */
+[data-sid="q7"] .q-body, [data-sid="q7"] .q-instruction { font-size: 40px; line-height: 50px; }
+[data-sid="q7"] .q-opt { font-size: 39px; line-height: 47px; }
+[data-sid="q7"] .q-mark { margin-top: 11px; }
+/* v9: Q8 has 30px between answers now; the Arabic keeps 16px so the last answer stays above the final feedback panel */
+[data-sid="q8"] .q-opt + .q-opt { margin-top: 16px; }
+[data-sid="q8"] .q-opt { font-size: 40px; line-height: 48px; }
+[data-sid="q8"] .q-mark { margin-top: 12px; }
+[data-sid="q2"] .q-body, [data-sid="q4"] .q-body, [data-sid="q7"] .q-body { white-space: normal; }
+/* v9 (2026-11-30): the "view the model" button on Q2 is 250px in the Hebrew now; the Arabic label fits at 24px */
+[data-sid="q2"] .reopen-btn { font-size: 24px; line-height: 29px; padding: 0 50px; }
 /* the check button: two balanced lines inside the skin (the skin has a shadow band at the bottom) */
 .btn-check { width: 350px; font-size: 36px; line-height: 1.15; padding: 0 64px 8px; text-wrap: balance; }
 /* 25, 26: the teacher stands in the bottom-left of the panel (x < 551): the answers keep to the space right of her */
@@ -104,13 +113,11 @@ p, .q-body, .fb-body p { text-wrap: pretty; }
 [data-sid="diagram"] .dg-source { width: 1100px; font-size: 28px; top: 888px; }
 
 /* ── Screen 9 ── the teacher's picture (portrait and bubble) is 1.25x; the portraits of the pupils move down to clear it */
-/* round 3: the bubble art (assets-ar/images/hypotheses-teacher.png) is 40px wider than the Hebrew one: 1285px x 1.25 */
-[data-sid="hypotheses"] .hy-teacher { left: 311px; top: 8px; width: 1606px; height: 344px; }
-[data-sid="hypotheses"] .hy-text { right: 345px; top: 54px; width: 1150px; }
-[data-sid="hypotheses"] .hy-text p { font-size: 38px; line-height: 47px; }
-/* round 3: the text is three lines (it was four and the last line touched the bottom edge of the bubble; the two breaks
-   inside the first sentences are removed by index-ar-fixes.py); it sits a little lower, centred in the bubble */
-[data-sid="hypotheses"] .hy-text { top: 62px; }
+/* v9 (2026-11-30): the Hebrew bubble art is now 1315 x 301 (wider and taller than our round-3 Arabic copy, which is
+   retired); it is shown 1.22x. White part of the bubble: x 342-1630, y about 50-270 */
+[data-sid="hypotheses"] .hy-teacher { left: 311px; top: 8px; width: 1606px; height: 368px; }
+[data-sid="hypotheses"] .hy-text { right: 345px; top: 70px; width: 1230px; }
+[data-sid="hypotheses"] .hy-text p { font-size: 34px; line-height: 46px; }   /* three lines, clear of the edges */
 [data-sid="hypotheses"] .tile[data-tile-id="noa"]   { top: 345px; }
 [data-sid="hypotheses"] .tile[data-tile-id="omer"]  { top: 431px; }
 [data-sid="hypotheses"] .tile[data-tile-id="aya"]   { top: 525px; }
@@ -124,6 +131,8 @@ p, .q-body, .fb-body p { text-wrap: pretty; }
 [data-sid="hub-3"] .hub-text { top: 30px; font-size: 40px; line-height: 48px; }
 [data-sid="hub-2"] .hub-text, [data-sid="hub-3"] .hub-text { top: 24px; }
 [data-sid="hub-2"] .hub-text { font-size: 36px; line-height: 43px; top: 20px; }
+/* reviewer 2026-11-29 (pin 8, screen 14): the first line sat against the bubble's top edge; lower it (Hebrew top 33) */
+[data-sid="hub-2"] .hub-text { top: 40px; }
 .hub-plate { font-size: 36px; }
 .hub-plate-soil { left: 1128px; width: 340px; }
 .hub-plate-channels { left: 451px; width: 440px; }
@@ -136,6 +145,12 @@ p, .q-body, .fb-body p { text-wrap: pretty; }
 .soil-intro { left: 340px; width: 1240px; top: 304px; font-size: 33px; line-height: 38px; }
 .soil-text { font-size: 36px; line-height: 44px; }
 [data-sid="soil-applet"] .soil-text { width: 1566px; top: 24px; }
+/* v9 (2026-11-30): the screen 12 bubble is the narrow banner (x 539) and the intro is one nowrap line per sentence; the
+   bubble is made as long as the hub banner (x 300) and the intro wider and a little smaller (the instruction with the
+   5 minutes is the longest line) */
+[data-sid="soil-applet"] .soil-banner-narrow { left: 300px; width: 1620px; }
+[data-sid="soil-applet"] .soil-text { width: 1460px; top: 22px; line-height: 44px; }
+[data-sid="soil-applet"] .soil-intro { left: 140px; width: 1640px; font-size: 30px; line-height: 38px; }
 
 /* ── Screens 15, 16 ── hypothesis bar, plates and banner text */
 .ch-title { left: 260px; width: 1400px; }
@@ -156,10 +171,20 @@ p, .q-body, .fb-body p { text-wrap: pretty; }
 [data-sid="channels-transition"] .ch-banner-slim::before, [data-sid="channels-transition"] .ch-banner-slim span { height: 184px; background-size: 1706px 193px; }
 [data-sid="channels-transition"] .ch-text { font-size: 36px; line-height: 44px; top: 24px; }
 .ch-credit { font-size: 30px; line-height: 36px; }
+/* reviewer 2026-11-29 (pin 11): the second line ran into the bubble's bottom border. The bubble is taller (148 -> 180) and
+   the text sits clear of both edges, as in the Hebrew; everything under it moves down 30px */
+[data-sid="channels-photos"] .ch-banner { height: 180px; }
+[data-sid="channels-photos"] .ch-text { top: 38px; font-size: 36px; line-height: 44px; width: 1400px; }
+[data-sid="channels-photos"] .ch-title { top: 184px; }
+[data-sid="channels-photos"] .ch-plate { top: 288px; }
+[data-sid="channels-photos"] .ch-card { top: 315px; }
+[data-sid="channels-photos"] .ch-zoom-l, [data-sid="channels-photos"] .ch-zoom-r { top: 336px; }
+[data-sid="channels-photos"] .ch-credit { top: 875px; }
 
-/* ── Screen 17 ── the banner is longer: four lines of 32px */
+/* ── Screen 17 ── the banner is longer: three lines. Reviewer 2026-11-29 (pin 13): the first line sat against the
+   bubble's top edge; it now starts lower, as in the Hebrew (top 33) */
 .cd-banner { left: 420px; width: 1500px; }
-.cd-text { font-size: 36px; line-height: 43px; top: 20px; width: 1340px; }
+.cd-text { font-size: 36px; line-height: 42px; top: 36px; width: 1340px; }
 
 /* ── Screen 21 ── banner text */
 [data-sid="combo-applet"] .soil-banner-narrow { left: 420px; width: 1500px; }
@@ -169,6 +194,8 @@ p, .q-body, .fb-body p { text-wrap: pretty; }
 /* ── Screen 27 ── the closing text wraps inside the banner (the Hebrew is four nowrap lines); the banner is taller */
 .fin-banner { height: 312px; }
 .fin-text { white-space: normal; width: 1130px; font-size: 34px; line-height: 41px; top: 28px; }
+/* v9 (2026-11-30): the banner starts at x 796; the text keeps inside it */
+.fin-text { width: 1020px; right: 90px; top: 30px; }
 .fin-btn { font-size: 46px; }
 
 /* ── Feedback panels ───────────────────────────────────────────────────────────────────────────────

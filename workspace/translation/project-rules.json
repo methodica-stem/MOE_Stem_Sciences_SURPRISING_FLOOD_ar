@@ -1,4 +1,5 @@
 {
+  "track": "elementary-science",
   "require_when_source": [
     {"he": "שיטפון|שיטפונות", "ar": "فيضان|الفيضان|فيضانات|الفيضانات", "note": "flash flood = فيضان مفاجئ (glossary, proposed)"},
     {"he": "חלחול|חלחלה|מחלחל|חלחלו|יחלחלו", "ar": "تسرّب|تسرب|يتسرّب|يتسرب|تسرّبت|تسربت|التسرّب", "note": "percolation = تسرّب (one wording across the unit)"},

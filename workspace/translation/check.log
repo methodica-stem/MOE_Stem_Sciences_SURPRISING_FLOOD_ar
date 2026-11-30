@@ -1,17 +1,19 @@
-units: 492 | runs: 460 | ERROR 0 | CHECK 15 | INFO 47
+units: 523 | runs: 487 | ERROR 0 | CHECK 17 | INFO 52 | track: elementary-science
   CHECK numbers         1
-  CHECK sentence-start  14
-  INFO  glossary        47
+  CHECK sentence-start  16
+  INFO  glossary        52
 CHECK FLOOD-01-001 [sentence-start] may open with a particle letter (و-): check it is not a prefix | وزارة التربية والتعليم، إدارة الابتكار والتكنولوجيا
-CHECK FLOOD-04-004 [numbers] numbers differ: ['21'] vs ['21', '5784'] (fine for a dual or a spelled-out number) | المصدر: الرسم البيانيّ مبنيّ على بيانات نُشرت في تقرير "تحليل الاتّجاه
+CHECK FLOOD-04-004 [numbers] numbers differ: ['21'] vs ['2024', '21', '5784'] (fine for a dual or a spelled-out number) | المصدر: الرسم البيانيّ مبنيّ على معطيات نُشرت في تقرير "تحليل الاتّجاه
 CHECK FLOOD-05-014 [sentence-start] may open with a particle letter (ب-): check it is not a prefix | بقيت شدّة أحداث المطر المتطرّفة ثابتة
-CHECK FLOOD-09-003 [sentence-start] may open with a particle letter (ف-): check it is not a prefix | فيضانات مفاجئة كثيرة؟
+CHECK FLOOD-06-008 [sentence-start] opens with a preposition/connector (عندما) | عندما ترتفع حرارة الكرة الأرضيّة،
+CHECK FLOOD-06-011 [sentence-start] may open with a purpose phrase (لفحص): move it after the main clause | لفحص الفرضيّة.
+CHECK FLOOD-07-022 [sentence-start] opens with a preposition/connector (في) | في الغلاف الجوّيّ بنحو 
+CHECK FLOOD-09-027 [sentence-start] may open with a purpose phrase (لأنها): move it after the main clause | لأنّها تُطيّر الماء".
+CHECK FLOOD-10-008 [sentence-start] opens with a preposition/connector (في) | في حدوث الفيضان المفاجئ.
 CHECK FLOOD-14-001 [sentence-start] may open with a particle letter (ف-): check it is not a prefix | فُحصت الفرضيّة! اكتشفنا أنّ الماء يتسرّب ببطء أكبر في التربة الطينيّة،
-CHECK FLOOD-22-006 [sentence-start] may open with a particle letter (و-): check it is not a prefix | وغزير، وتربة طينيّة، 
-CHECK FLOOD-22-008 [sentence-start] may open with a particle letter (ك-): check it is not a prefix |  كبيرة، وخانق ضيّق تُنتج ظروفا مناسبة لحدوث الفيضان المفاجئ.
-CHECK FLOOD-22-015 [sentence-start] may open with a particle letter (ف-): check it is not a prefix | فيتجمّع بسرعة 
-CHECK FLOOD-22-021 [sentence-start] opens with a preposition/connector (في) | في مكان ضيّق
-CHECK FLOOD-22-024 [sentence-start] may open with a particle letter (ف-): check it is not a prefix | فروق ارتفاع
+CHECK FLOOD-17-002 [sentence-start] opens with a preposition/connector (في) | في جميع المجاري ستتدفّق نفس كمّيّة المياه، بنفس القوّة وفي نفس الوقت.
+CHECK FLOOD-22-035 [sentence-start] may open with a particle letter (و-): check it is not a prefix |  وقويّ، وتربة طينيّة، ووادٍ ضيّق يُنتج ظروفا مناسبة لحدوث فيضان.
+CHECK FLOOD-22-036 [sentence-start] may open with a particle letter (ف-): check it is not a prefix | فإنّها تتدفّق بسرعة كبيرة من 
 CHECK FLOOD-23-003 [sentence-start] may open with a particle letter (و-): check it is not a prefix | ويختارون الطريقة المناسبة لفحص الفرضيّة.
 CHECK FLOOD-26-016 [sentence-start] may open with a particle letter (ب-): check it is not a prefix | بيّنت التجربة في الوحدة التعليميّة كيف يمكن الاستعانة بالنماذج لدراسة 
 CHECK FLOOD-26-018 [sentence-start] may open with a particle letter (ب-): check it is not a prefix | بيّنت التجربة في الوحدة التعليميّة كيف يمكن الاستعانة بالنماذج لدراسة 

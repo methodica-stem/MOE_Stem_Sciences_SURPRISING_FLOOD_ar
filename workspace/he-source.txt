@@ -1,10 +1,34 @@
-he-source = the Hebrew lomda השיטפון המפתיע (STEM_Flood, grade 5), work repo "flood" (branch main, clean), commit eec6118 (2026-11-23, "Add Ministry of Education logo and back-to-Moodle end screen").
-Path of the repo: Organization Data/Projects/משרד החינוך/מכרז_דיגיטציה_בחינוך/STEM/STEM מדעים/_יסודי_/השיטפון המפתיע - כיתה ה/הפקה/Source Code/flood
-The same Hebrew lomda is on GitHub: https://github.com/methodica-stem/STEM_surprisingFlood_HE (content at eec6118, checked 2026-11-24).
-In the Arabic repo the he-source/ folder is NOT included (115 MB). To get it: clone that repo anywhere, run `git archive eec6118 -o he.tar`,
-make an empty folder workspace/he-source and unpack he.tar into it (or download that commit from GitHub and unpack it there).
-Extracted with `git archive HEAD` (2026-11-24). Read-only: never edited here. It still contains the work notes (PROGRESS.md, PROJECT_BRIEF.md,
-open-questions.md, production-notes.md, screens.json, index_dev.html); the build copies only index.html, script.js, styles.css and assets/{images,fonts,app}.
-To move to a newer Hebrew commit: git archive it into a new folder, swap it for he-source/, re-export the XLIFF
+he-source = the Hebrew lomda השיטפון המפתיע (STEM_Flood, grade 5) as the CLIENT approved it: QA system project
+"השטפון המפתיע - ללקוח", version 9 (2026-11-19), plus Ron's commit eec6118 (Ministry logo + back-to-Moodle end screen).
+Installed 2026-11-30. Read-only: never edited here.
+
+WHY: the GitHub repo methodica-stem/MOE_Stem_Sciences_SURPRISING_FLOOD_he (renamed from STEM_surprisingFlood_HE; = the work
+repo "flood" under Organization Data/.../השיטפון המפתיע - כיתה ה/הפקה/Source Code/flood) holds only cdb4bc1 (2026-10-18) and
+eec6118 (2026-11-23). The client-round fixes of QA versions 2-9 (8-19 Nov: about 48 strings, all four applets, the screen 7
+diagram, posters, videos) were uploaded to the QA system but never committed; eec6118 was built on the October code.
+The Hebrew team should commit this content to the Hebrew repo.
+
+HOW IT WAS MADE: the commits are in he-source-v9.bundle (beside this file, 7.6 MB, branch flood-v9, on top of cdb4bc1):
+  0ba4e55  the v9 files read from the QA system on the October base (index.html, script.js, styles.css,
+           assets/app/*.html, 12 changed pictures, channels-flow.mp4, soil-test.mp4)
+  37ee817  eec6118 cherry-picked. Conflict on the ending: v9 opens a score window ("הציון שלך הוא"), eec6118 goes to the
+           black back-to-Moodle screen. Kept eec6118's finishLomda (the later decision; the Arabic of that screen is
+           approved); the score-window markup and CSS stay in the files but never show.   Yael confirmed 2026-11-30: keep the Moodle screen.
+  0eec5d6  removed what the QA system injects into the pages it serves: <script>window.__qaReviewMode=...</script> after
+           <head> and <script src="/static/qa-snippet.js"> before </head> (index.html and the four applets)
+To rebuild he-source: clone the Hebrew repo (or the work repo), `git fetch <path>/he-source-v9.bundle flood-v9:flood-v9`,
+then `git -c core.autocrlf=false archive flood-v9 | tar -x -C he-source`. The previous pin is kept as he-source.eec6118/
+(delete it once this round is approved).
+
+NOT IN he-source: the five v9 NARRATED videos (video-intro, -model, -test, -flow, -scientists): Chrome held back that
+download. he-source/assets/videos has the October cuts of those five; the Arabic build never ships them. Their v9 lengths are
+in he-source-video-lengths.json; placeholders:
+  py tools/make_placeholders.py --src he-source --out assets-ar --lengths he-source-video-lengths.json
+
+In the Arabic repo the he-source/ folder is not included (size). It still contains the Hebrew work notes (PROGRESS.md etc.);
+the build copies only index.html, script.js, styles.css and assets/{images,fonts,app}.
+
+TO MOVE TO A NEWER HEBREW: put it in a new folder, swap it for he-source/, re-export the XLIFF
 (py ~/.claude/skills/stem-lomda-builder/scripts/export_xliff.py he-source --prefix FLOOD --out translation/export --previous translation/flood_he.xlf),
-copy translation/export/he-source.xlf to translation/flood_he.xlf, rebuild, and read the missing-translation list.
+copy translation/export/flood.xlf to translation/flood_he.xlf, list the strings with no Arabic, translate them in
+translations.json, rebuild, and check the layout (the Hebrew CSS may move things under style-ar.css).

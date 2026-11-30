@@ -259,6 +259,8 @@ button, input, select, textarea { font-family: inherit; }
 .img-zoom-panel { position: relative; max-width: 1700px; max-height: 1000px; padding: 24px; background: #fff; border-radius: 24px; }
 #img-zoom-body img { display: block; height: 940px; width: auto; max-width: 1650px; }   /* photos are enlarged to the panel height */
 #img-zoom-body .zoom-clone { position: relative; left: auto; top: auto; zoom: 1.75; }
+.img-zoom-panel.bare { padding: 0; background: none; border-radius: 0; max-width: none; max-height: none; }
+.img-zoom-panel.bare .img-zoom-close { top: 14px; right: -62px; }
 .img-zoom-close {
   position: absolute; top: -22px; right: -22px; width: 56px; height: 56px;
   border: none; border-radius: 50%; background: var(--btn-bg); color: #fff; font-size: 28px; cursor: pointer;
@@ -273,6 +275,7 @@ button, input, select, textarea { font-family: inherit; }
   display: flex; align-items: center; justify-content: center;
   cursor: pointer;
 }
+.reopen-btn::after { content: ""; position: absolute; inset: 32px; border: 5px solid #fff; border-radius: 50%; pointer-events: none; }   /* white ring just outside the art circle (37..157 px of 194) */
 .reopen-btn.is-open { filter: brightness(1.25); }
 #reopen-popup {
   position: absolute; top: 110px; right: 40px; z-index: 250;
@@ -281,6 +284,7 @@ button, input, select, textarea { font-family: inherit; }
   background: #fff; border-radius: 24px; box-shadow: 0 6px 24px rgba(0,0,0,.45);
 }
 #reopen-popup.show { display: block; }
+#reopen-popup .reopen-close { z-index: 3; }
 #reopen-popup-body, #reopen-popup-body > * { position: static; width: 100%; height: 100%; }
 #reopen-popup-body img { object-fit: contain; }
 
@@ -441,7 +445,9 @@ button, input, select, textarea { font-family: inherit; }
 /* Gradual reveal ("יעלו בהדרגתיות"): add class="reveal" and stagger delays per screen. */
 .screen.active .reveal { animation: revealIn .6s backwards; }   /* backwards, not both: a finished animation must not leave a stacking layer that traps tooltips under the dim */
 @keyframes revealIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .screen.active .reveal { animation: none; } }
+@keyframes revealFade { from { opacity: 0; } to { opacity: 1; } }
+/* Reduced motion (an OS setting, also on by default in some environments): keep the staged appearance, but as a plain fade with no movement. */
+@media (prefers-reduced-motion: reduce) { .screen.active .reveal { animation-name: revealFade; } }
 
 /* Screens not built yet (draft batch markers) */
 .todo-note {
@@ -483,33 +489,45 @@ button, input, select, textarea { font-family: inherit; }
 [data-sid="video-intro"] .video-banner { left: 644px; top: 0; width: 1276px; height: 181px; }
 [data-sid="video-intro"] .video-banner img { position: absolute; inset: 0; width: 100%; height: 100%; }
 [data-sid="video-intro"] .vb-text {
-  position: absolute; left: 47px; top: 37px; width: 1146px; margin: 0;
-  font-size: 33.3px; font-weight: 600; line-height: 40px; color: #1A1A1A; text-align: right;
+  position: absolute; left: 47px; top: 36px; width: 1146px; margin: 0;
+  font-size: 33.3px; font-weight: 600; line-height: 50px; color: #1A1A1A; text-align: right;
 }
 /* the tip is positioned against .vb-text (banner x 644 + 47, y 37): PSD position is x 1134, y 73 */
-[data-sid="video-intro"] .term-tip { left: 443px; top: 36px; width: 597px; height: 321px; padding: 84px 71px 0 20px; --tip-img: url('assets/images/ui-tip-bubble.png'); }
+[data-sid="video-intro"] .term, [data-sid="trend-explain"] .term { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+[data-sid="video-intro"] .term-tip { left: 443px; top: 51px; width: 597px; height: 321px; padding: 84px 71px 0 20px; --tip-img: url('assets/images/ui-tip-bubble.png'); }
 
 /* ---- 3 · trend-explain (frames 7, 7a) ---- */
-[data-sid="trend-explain"] .trend-text { position: absolute; right: 209px; top: 274px; width: 1350px; font-size: 46.7px; font-weight: 600; line-height: 1.2; }
+[data-sid="trend-explain"] .trend-text { position: absolute; right: 209px; top: 226px; width: 1350px; font-size: 46.7px; font-weight: 600; line-height: 1.2; }
 [data-sid="trend-explain"] .trend-text p { margin: 0; }
 /* the three lines rise together (no per-line delay) */
 /* the tip is a white bubble sized to its text; the tail (x=260 in the svg) points at the term */
 [data-sid="trend-explain"] .term-tip { left: 555px; top: 168px; width: 460px; height: 188px; padding: 38px 24px 0 24px; --tip-img: url('assets/images/tip-bubble-trend.svg'); }
+/* the tip is enlarged 1.3x about the tip of its tail, so the bubble grows (text 26.7 -> 34.7 px) and the tail still points at the term */
+[data-sid="trend-explain"] .term-tip { transform: scale(1.3); transform-origin: 260px 0; }
+[data-sid="video-intro"] .term-tip { transform: scale(1.3); transform-origin: 305px 40px; }
+/* the trend graph picture under the text, like the other pictures (rounded corners, soft shadow) */
+.trend-graph { position: absolute; left: 380px; top: 470px; width: 624px; height: 390px; }   /* transparent picture straight on the board: no frame, no shadow */
+.screen.active .trend-graph.reveal { animation-delay: .6s; }
+.trend-graph img { display: block; width: 100%; height: 100%; }
 
 /* ---- 4 · graph-applet (frame 8) ---- */
 [data-sid="graph-applet"] .ga-teacher { left: 5px; top: 402px; width: 763px; height: 678px; }
 [data-sid="graph-applet"] .ga-bubble { position: absolute; left: 341px; top: 198px; width: 386px; height: 386px; }
 [data-sid="graph-applet"] .ga-bubble img { position: absolute; inset: 0; width: 100%; height: 100%; }
 [data-sid="graph-applet"] .ga-bubble p { position: absolute; left: 50px; top: 56px; width: 290px; margin: 0; font-size: 33.3px; font-weight: 600; line-height: 1.2; text-align: right; }
-[data-sid="graph-applet"] .applet-frame { left: 1000px; top: 157px; width: 753px; height: 797px; border-radius: 0; background: transparent; box-shadow: none; }   /* the new graph app is a fixed 640x680 card (enlarged 1.1x) */
+[data-sid="graph-applet"] .applet-frame { left: 1041px; top: 162px; width: 707px; height: 790px; border-radius: 0; background: transparent; box-shadow: none; }   /* the 820x920 card at 0.83: as large as the board allows */
+[data-sid="graph-applet"] .ga-zoom { left: 962px; top: 178px; width: 72px; height: 62px; z-index: 6; }
 [data-sid="graph-applet"] .ga-source { position: absolute; right: 935px; top: 735px; width: 380px; margin: 0; font-size: 22px; font-weight: 600; line-height: 28px; text-align: right; }   /* left of the app, under the teacher's hand */
 
 /* ---- 5 · q1 (frames 9, 9a) ---- */
 [data-sid="q1"] .q-card { top: 167px; right: 118px; width: 850px; }
 [data-sid="q1"] .q1-graph { position: absolute; left: 101px; top: 207px; }
 [data-sid="q1"] .q1-zoom { left: 98px; top: 217px; }
+/* the note about the base column, in the chart picture under the plot (same wording and look as at the bottom of the graph app, screen 4) */
+.q1-note { position: absolute; left: 34px; top: 524px; width: 760px; margin: 0; padding: 14px 20px; box-sizing: border-box; font-size: 26px; font-weight: 400; line-height: 36px; color: #475569; background: #f8fafc; border-right: 5px solid #94a3b8; border-radius: 12px; }   /* inside the chart card, so it is part of the picture */
+.q1-note b { color: #1e293b; font-weight: 700; }
 /* The graph is one self-contained block (also cloned, enlarged, by the zoom button). */
-.q1-graph { width: 828px; height: 515px; border-radius: 30px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+.q1-graph { width: 828px; height: 680px; border-radius: 30px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
 .q1-graph .chart-title { position: absolute; left: 150px; top: 46px; width: 580px; margin: 0; font-size: 25.3px; font-weight: 700; text-align: center; color: #1A1A1A; }
 .q1-graph .chart-plot { position: absolute; left: 86px; top: 64px; width: 714px; height: 407px; font-size: 19px; color: #0A2854; }
 .chart-plot .ax-y { position: absolute; left: 60px; top: 68px; width: 3px; height: 270px; background: #14285a; }
@@ -527,7 +545,8 @@ button, input, select, textarea { font-family: inherit; }
 /* ---- 7 · diagram (frame 11) ---- */
 [data-sid="diagram"] .diagram-banner { left: 1001px; top: 0; width: 919px; height: 151px; }
 [data-sid="diagram"] .diagram-banner-text { position: absolute; left: 1108px; top: 48px; width: 780px; margin: 0; font-size: 33.3px; font-weight: 600; text-align: right; line-height: 1.2; }
-.diagram-fig { position: absolute; left: 181px; top: 141px; width: 1573px; height: 771px; margin: 0; }
+.diagram-title { position: absolute; left: 392px; top: 200px; width: 1160px; height: 66px; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 20px; background: #1F4E9E; color: #fff; font-size: 33px; font-weight: 700; line-height: 40px; }   /* centred above the diagram, inside the board */
+.diagram-fig { position: absolute; left: 359px; top: 278px; width: 1573px; height: 771px; margin: 0; transform: scale(.78); transform-origin: 0 0; }   /* smaller, so title and diagram both fit on the board */
 .diagram-fig .art { left: 0; top: 0; width: 1573px; height: 771px; }
 .diagram-fig .dg-label { position: absolute; margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; color: #1A1A1A; text-align: right; }
 .diagram-fig .dg-plate { font-size: 28.5px; font-weight: 700; text-align: center; line-height: 60px; height: 60px; width: 566px; }
@@ -560,24 +579,26 @@ button, input, select, textarea { font-family: inherit; }
 .vap-r { width: 11px; height: 11px; margin: -5px 0 0 -5px; background: rgba(255,255,255,.75); }
 @keyframes vapRise { 0% { offset-distance: 0%; opacity: 0; transform: scale(.5); } 15% { opacity: .9; } 85% { opacity: .85; } 100% { offset-distance: 100%; opacity: 0; transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .rd, .dg-spin, .dg-rays-big, .dg-rays-small, .dg-glow, .dg-spark, .vap { animation: none; } .rd, .vap { opacity: 0; } }
-[data-sid="diagram"] .dg-source { position: absolute; right: 201px; top: 892px; width: 650px; margin: 0; font-size: 26.7px; font-weight: 600; line-height: 1.25; }
-#reopen-popup-body > .diagram-fig { position: relative; left: 0; top: 0; width: 1573px; height: 771px; zoom: .64; }
+[data-sid="diagram"] .dg-source { position: absolute; right: 334px; top: 892px; width: 650px; margin: 0; font-size: 26.7px; font-weight: 600; line-height: 1.25; }
+#reopen-popup-body > .diagram-fig { position: relative; left: 0; top: 0; width: 1573px; height: 771px; zoom: .96; transform: none; }   /* enlarged: 1510 x 740 */
 /* the popup hugs the diagram instead of the default 1100x700 box */
-#reopen-popup:has(.diagram-fig) { width: auto; height: auto; left: 50%; right: auto; top: 150px; transform: translateX(-50%); }
+#reopen-popup:has(.diagram-fig) { width: auto; height: auto; left: 50%; right: auto; top: 160px; transform: translateX(-50%); }
 
 /* ---- 8 · q2 (frame 13) ---- */
 [data-sid="q2"] .q-card { top: 167px; right: 118px; width: 1720px; }
-[data-sid="q2"] .q-body { white-space: nowrap; }   /* the question stays on one line (it is about 1,695px wide) */
-[data-sid="q2"] .reopen-btn { left: -17px; top: -28px; }
+[data-sid="q2"] .q-body { white-space: nowrap; }   /* the question is on two lines, broken before "בעקבות התחממות..." */
+[data-sid="q2"] .q-opt + .q-opt { margin-top: 30px; }
+[data-sid="q2"] .q-opt { white-space: nowrap; }   /* every answer on one line */   /* more air between the answers */
+[data-sid="q2"] .reopen-btn { left: 60px; top: 128px; width: 250px; height: 250px; padding: 0 58px; font-size: 26px; line-height: 31px; }   /* inside the white panel, top-left, bigger */
 /* long explanation: a wider popup keeps it below the last answer */
 #feedback-popup.fb-q2 { width: 1100px; bottom: 50px; }
 
 /* ---- 9 · hypotheses (frames 14, 14a, 14b) ---- */
-[data-sid="hypotheses"] .hy-teacher { left: 672px; top: 8px; width: 1245px; height: 275px; }
+[data-sid="hypotheses"] .hy-teacher { left: 602px; top: 2px; width: 1315px; height: 301px; }
 /* PSD: the text is right-aligned to x=1643 (the teacher's portrait), 33.3px SemiBold with the last sentence Bold,
    leading 32px, first baseline at y=74 (line box top 45) */
-[data-sid="hypotheses"] .hy-text { position: absolute; right: 277px; top: 45px; width: 900px; z-index: 2; }
-[data-sid="hypotheses"] .hy-text p { margin: 0; font-size: 33.3px; font-weight: 600; line-height: 32px; text-align: right; }
+[data-sid="hypotheses"] .hy-text { position: absolute; right: 277px; top: 47px; width: 1010px; z-index: 2; }
+[data-sid="hypotheses"] .hy-text p { margin: 0; font-size: 33.3px; font-weight: 600; line-height: 48px; text-align: right; }
 [data-sid="hypotheses"] .hy-text strong { font-weight: 700; }
 [data-sid="hypotheses"] .tiles-board { left: 420px; top: 398px; width: 960px; }
 [data-sid="hypotheses"] .tile[data-tile-id="noa"]   { left: 1533px; top: 235px; }
@@ -598,7 +619,7 @@ button, input, select, textarea { font-family: inherit; }
 .hub-banner { left: 539px; top: 0; width: 1381px; height: 238px; }
 .hub-text { position: absolute; right: 80px; top: 33px; width: 1290px; margin: 0; font-size: 33.3px; font-weight: 600; line-height: 40px; text-align: right; }
 .hub-text strong { font-weight: 700; }
-.hub-text-2 { width: 1106px; }
+.hub-text-2 { width: 1240px; }   /* the first sentence stays on one line, ending with "…ורוחב ערוץ הנחל." */
 .hub-plate { position: absolute; height: 81px; display: flex; align-items: center; justify-content: center; font-size: 33.3px; font-weight: 700; color: #FCFBFB; z-index: 3; }
 .hub-plate .art { inset: 0; width: 100%; height: 100%; }
 .hub-plate span { position: relative; padding-bottom: 21px; }
@@ -613,27 +634,32 @@ button.hub-card:not(:disabled) { cursor: pointer; }
 button.hub-card:not(:disabled):hover, button.hub-card:not(:disabled):focus-visible { filter: brightness(1.06); }
 button.hub-card:disabled { cursor: default; }
 .hub-card.done .veil { position: absolute; inset: 30px; border-radius: 44px; background: rgba(255,255,255,.55); }   /* exactly the photo (30 px transparent margin in the card art) */
-[data-sid="hub-3"] .hub-text { top: 42px; }
+[data-sid="hub-3"] .hub-text { top: 38px; line-height: 50px; }
 [data-sid="hub-3"] .hub-banner { height: 190px; object-fit: cover; object-position: left bottom; }
 [data-sid="hub-2"] .hub-banner { height: 205px; object-fit: cover; object-position: left bottom; }   /* shorter white panel: crop the flat top */
+[data-sid="hub-2"] .hub-text { top: 18px; line-height: 50px; }
+[data-sid="hub-1"] .hub-text { top: 18px; line-height: 46px; }   /* four lines: a bit more air, still inside the white panel */   /* more air between the three lines */
 .hub-card.done .check { position: absolute; left: 181px; top: 172px; width: 242px; height: 239px; }
+/* screen 11: the top text rises first (0.6 s); a pause of 1 s before each next element: right picture (1.6 s), left picture (3.2 s), note (4.8 s). The teacher does not animate. */
+[data-sid="hub-1"] .hub-text.reveal { animation-delay: 0s; }
+[data-sid="hub-1"] :is(.hub-plate-soil, .hub-card-soil).reveal { animation-delay: 1.6s; }
+[data-sid="hub-1"] :is(.hub-plate-channels, .hub-card-channels).reveal { animation-delay: 3.2s; }
+[data-sid="hub-1"] .hub-note.reveal { animation-delay: 4.8s; }
 .hub-teacher { left: 1429px; top: 443px; width: 458px; height: 638px; z-index: 6; }
 .hub-note { position: absolute; left: 440px; top: 874px; width: 1040px; margin: 0; font-size: 26.7px; font-weight: 600; line-height: 32px; text-align: center; z-index: 3; }
 .hub-note .heart { width: 32px; height: 28px; vertical-align: -5px; }
-[data-sid="hub-1"] .hub-text.reveal { animation-delay: 0s; }
-[data-sid="hub-1"] .hub-plate span { animation-delay: .5s; }
-[data-sid="hub-1"] .hub-card { animation-delay: .8s; }
-[data-sid="hub-1"] .hub-teacher { animation-delay: 1.2s; }
-[data-sid="hub-1"] .hub-note { animation-delay: 1.6s; }
 
 /* ---- 12 · soil-applet (frame 16), 21 · combo-applet ---- */
 .soil-banner { left: 214px; top: 0; width: 1706px; height: 193px; }
 .soil-text { position: absolute; right: 80px; top: 20px; width: 1566px; margin: 0; font-size: 33.3px; font-weight: 600; line-height: 40px; text-align: right; }
+/* screen 12 appears step by step: top text, then the green title and the text under it, then the video */
+[data-sid="soil-applet"] .soil-title.reveal, [data-sid="soil-applet"] .soil-intro.reveal { animation-delay: .9s; }
+[data-sid="soil-applet"] .applet-frame.reveal { animation-delay: 1.8s; }
 .soil-banner-narrow { left: 539px; width: 1381px; }
 .soil-banner-narrow::before { content: ""; position: absolute; left: 159px; right: 0; top: 0; height: 193px; background: url(assets/images/soil-banner.png) right top / 1706px 193px no-repeat; }
 .soil-banner-narrow span { position: absolute; left: 0; top: 0; width: 160px; height: 193px; background: url(assets/images/soil-banner.png) left top / 1706px 193px no-repeat; }
-[data-sid="soil-applet"] .soil-text { right: 80px; top: 26px; width: 1290px; }
-.soil-intro { position: absolute; left: 567px; top: 301px; width: 800px; margin: 0; text-align: center; font-size: 30px; font-weight: 600; line-height: 33px; z-index: 3; }   /* text from the design (frame 16) */
+[data-sid="soil-applet"] .soil-text { right: 80px; top: 12px; width: 1290px; line-height: 50px; }   /* centred in the white part of the panel (0-173) */
+.soil-intro { position: absolute; left: 317px; top: 301px; width: 1300px; margin: 0; white-space: nowrap; text-align: center; font-size: 29px; font-weight: 600; line-height: 33px; z-index: 3; }   /* text from the design (frame 16) */
 .soil-intro strong { font-weight: 800; }
 .soil-title { position: absolute; left: 619px; top: 206px; width: 697px; height: 98px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; z-index: 3; }
 .soil-title .art { inset: 0; width: 100%; height: 100%; }
@@ -644,14 +670,15 @@ button.hub-card:disabled { cursor: default; }
 .combo-thumb { z-index: 6; }   /* the fingers holding the tablet lie over the app, as in the picture */
 .combo-thumb-l { left: 343px; top: 545px; width: 29px; height: 150px; }
 .combo-thumb-r { left: 1470px; top: 580px; width: 30px; height: 80px; }
-[data-sid="combo-applet"] .combo-banner { height: 172px; z-index: 2; }
-[data-sid="combo-applet"] .combo-banner::before { height: 172px; background-position: right bottom; }
-[data-sid="combo-applet"] .combo-banner span { height: 172px; background-position: left bottom; }
-[data-sid="combo-applet"] .soil-text { top: 24px; z-index: 3; }
+[data-sid="combo-applet"] .combo-banner { height: 190px; z-index: 2; }
+[data-sid="combo-applet"] .combo-banner::before { height: 190px; background-position: right bottom; }
+[data-sid="combo-applet"] .combo-banner span { height: 190px; background-position: left bottom; }
+[data-sid="combo-applet"] .soil-text { top: 10px; line-height: 50px; z-index: 3; }   /* 3 lines, centred in the white part (0-170) */
 [data-sid="combo-applet"] .soil-banner-narrow { left: 700px; width: 1220px; }   /* panel just wider than the longest line (987px) */
 
 /* ---- 13 · q3 (frame 16a) ---- */
 [data-sid="q3"] .q-card { top: 167px; right: 118px; width: 830px; }
+[data-sid="q3"] .q-opt + .q-opt { margin-top: 26px; }   /* more air between the answers */
 .q3-card { position: absolute; left: 90px; top: 300px; width: 908px; height: 568px; border-radius: 22px; overflow: hidden; box-shadow: 0 0 7px rgba(55,65,65,.59); }   /* last frame of the soil video (1280x800, labels and amounts are in the picture) */
 .q3-card .q3-img { display: block; width: 100%; height: 100%; }
 
@@ -663,32 +690,38 @@ button.hub-card:disabled { cursor: default; }
 [data-sid="channels-transition"] .ch-banner-slim { left: 244px; width: 1676px; height: 150px; }   /* slimmer panel: crop the flat top of the art */
 .ch-banner-slim::before { content: ""; position: absolute; left: 159px; right: 0; top: 0; height: 150px; background: url(assets/images/soil-banner.png) right bottom / 1706px 193px no-repeat; }
 .ch-banner-slim span { position: absolute; left: 0; top: 0; width: 160px; height: 150px; background: url(assets/images/soil-banner.png) left bottom / 1706px 193px no-repeat; }
-.ch-title { position: absolute; left: 492px; top: 154px; width: 943px; height: 100px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; z-index: 3; }
+.ch-title { position: absolute; left: 492px; top: 184px; width: 943px; height: 100px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; z-index: 3; }
 .ch-title .art { inset: 0; width: 100%; height: 100%; }
 .ch-title p { position: relative; margin: 0; font-size: 35.4px; font-weight: 400; line-height: 40px; }
 .ch-title strong { display: block; font-weight: 700; }
-.ch-plate { position: absolute; top: 258px; height: 81px; display: flex; align-items: center; justify-content: center; z-index: 3; font-size: 33.3px; font-weight: 700; color: #FCFBFB; }
+.ch-plate { position: absolute; top: 288px; height: 81px; display: flex; align-items: center; justify-content: center; z-index: 3; font-size: 33.3px; font-weight: 700; color: #FCFBFB; }
 .ch-plate .art { inset: 0; width: 100%; height: 100%; }
 .ch-plate span { position: relative; padding-bottom: 26px; }
 .ch-plate-l { left: 497px; width: 394px; }
 .ch-plate-r { left: 1148px; width: 349px; }
-.ch-card { top: 285px; width: 604px; height: 583px; z-index: 4; }   /* photo over the green tab, as in the design */
+.ch-card { top: 315px; width: 604px; height: 583px; z-index: 4; }   /* photo over the green tab, as in the design */
 .ch-card-l { left: 392px; }
 .ch-card-r { left: 1020px; }
-.ch-zoom-l { left: 403px; top: 306px; z-index: 5; }
-.ch-zoom-r { left: 1035px; top: 306px; z-index: 5; }
-.ch-credit { position: absolute; top: 845px; margin: 0; font-size: 26.7px; font-weight: 600; line-height: 32px; text-align: right; white-space: nowrap; }
+.ch-zoom-l { left: 403px; top: 336px; z-index: 5; }
+.ch-zoom-r { left: 1035px; top: 336px; z-index: 5; }
+.ch-credit { position: absolute; top: 875px; margin: 0; font-size: 26.7px; font-weight: 600; line-height: 32px; text-align: right; white-space: nowrap; }
 .ch-credit-l { left: 423px; width: 444px; }
 .ch-credit-r { left: 1052px; width: 400px; }
+/* step by step: top text, then the green title (screen 15 only), then the two photos together */
+[data-sid="channels-photos"] .ch-title.reveal { animation-delay: .9s; }
+[data-sid="channels-photos"] :is(.ch-plate, .ch-card, .ch-zoom-l, .ch-zoom-r, .ch-credit).reveal { animation-delay: 1.8s; }
+[data-sid="channels-transition"] :is(.ch-banner, .ch-text).reveal { animation-delay: .5s; }   /* the top text rises a moment after entering */
+[data-sid="channels-transition"] :is(.ch-plate, .ch-card, .ch-credit).reveal { animation: none; }   /* screen 16 continues screen 15: the photos are already there, only the top text appears */
 
 /* ---- 17 · channels-applet (frame 19) ---- */
 .cd-banner { left: 919px; top: 0; width: 1001px; height: 197px; }
-.cd-text { position: absolute; right: 80px; top: 33px; width: 830px; margin: 0; font-size: 33.3px; font-weight: 600; line-height: 40px; text-align: right; }
+.cd-text { position: absolute; right: 80px; top: 15px; width: 830px; margin: 0; font-size: 33.3px; font-weight: 600; line-height: 50px; text-align: right; }
 .cd-card { left: 276px; top: 188px; width: 1336px; height: 712px; }
 [data-sid="channels-applet"] .applet-frame { left: 308px; top: 220px; width: 1272px; height: 648px; border-radius: 20px; background: transparent; box-shadow: none; }
 
 /* ---- 18 · q4 ---- */
 [data-sid="q4"] .q-card { top: 167px; right: 112px; width: 870px; }
+[data-sid="q4"] .q-opt + .q-opt { margin-top: 30px; }   /* more air between the answers */
 [data-sid="q4"] .q-body { white-space: nowrap; }   /* the question stays on one line (about 857px) */
 .q4-card { position: absolute; left: 101px; top: 205px; width: 810px; height: 413px; border-radius: 36px; overflow: hidden; box-shadow: 0 0 7px rgba(55,65,65,.59); }
 .q4-card img { display: block; width: 810px; height: 413px; }
@@ -701,7 +734,7 @@ button.hub-card:disabled { cursor: default; }
 [data-sid="q5"] .cloze { position: absolute; left: 100px; top: 333px; width: 1703px; margin: 0; font-size: 37px; font-weight: 600; line-height: 82px; text-align: right; }
 [data-sid="q5"] .dnd-slot { min-width: 196px; height: 61px; margin: 0 5px; border: 2px solid #0F1167; border-radius: 10px; background: #fff; vertical-align: middle; }
 [data-sid="q5"] .dnd-slot.filled { border-color: transparent; background: transparent; }
-[data-sid="q5"] .dnd-bank { position: absolute; left: 563px; top: 724px; width: 911px; margin: 0; min-height: 142px; gap: 20px 13px; justify-content: center; align-content: flex-start; }
+[data-sid="q5"] .dnd-bank { position: absolute; left: 679px; top: 724px; width: 680px; margin: 0; min-height: 142px; gap: 20px 13px; justify-content: center; align-content: flex-start; }
 .dnd-chip { width: 218px; height: 61px; min-height: 0; padding: 0 8px; border-radius: 12px; font-size: 33.3px; font-weight: 600; white-space: nowrap; }
 .dnd-slot .dnd-chip { width: 192px; height: 57px; font-size: 31px; padding: 0 4px; }
 .dnd-slot.correct .dnd-chip { background: #3EA34A; }
@@ -714,18 +747,18 @@ button.hub-card:disabled { cursor: default; }
 .q6-text { top: 160px; right: 171px; width: 1150px; }
 .q6-text .q-title { font-size: 40px; line-height: 48px; color: #000; }
 .q6-text .q-body { font-size: 37.3px; font-weight: 600; line-height: 44.8px; }
-.order-wrap { position: absolute; left: 398px; top: 366px; width: 1270px; height: 425px; }
+.order-wrap { position: absolute; left: 398px; top: 372px; width: 1270px; height: 519px; }
 .order-head { position: absolute; left: 0; top: 0; width: 1270px; height: 80px; border-radius: 22px 22px 0 0; background: #17165B; color: #FBFAF8; font-size: 33.3px; font-weight: 700; line-height: 48px; }
 .order-head .oh-desc { position: absolute; right: 102px; top: 12px; }
 .order-head .oh-num { position: absolute; right: 8px; top: 12px; width: 90px; font-size: 24px; line-height: 28px; text-align: center; display: none; }
 .order-table { position: absolute; left: 0; top: 79px; width: 1270px; display: block; }
-.order-table li { position: relative; display: block; height: 61px; margin: 0; font-size: 33.3px; }
+.order-table li { position: relative; display: block; height: 80px; margin: 0; font-size: 33.3px; }
 .order-table li:nth-child(odd) { background: #D7E7E7; }
 .order-table li:nth-child(even) { background: #FCFCFC; }
-.order-table .row-num { position: absolute; right: 6px; top: 7px; width: 56px; height: 46px; flex: none; border-radius: 8px; background: #17165B; color: #fff; font-size: 33px; font-weight: 700; }
-.order-table .dnd-slot { position: absolute; left: 0; top: 0; right: 70px; height: 61px; margin: 0; border: none; border-radius: 0; background: transparent; justify-content: flex-end; min-width: 0; padding: 0; }
+.order-table .row-num { position: absolute; right: 6px; top: 17px; width: 56px; height: 46px; flex: none; border-radius: 8px; background: #17165B; color: #fff; font-size: 33px; font-weight: 700; }
+.order-table .dnd-slot { position: absolute; left: 0; top: 0; right: 70px; height: 80px; margin: 0; border: none; border-radius: 0; background: transparent; justify-content: flex-end; min-width: 0; padding: 0; }
 .order-table .dnd-slot.drop-target { background: rgba(41,159,212,.25); }
-.order-table .dnd-chip { width: 100%; height: 61px; padding: 0 14px 0 0; border-radius: 0; background: transparent; color: #1C1C1B; font-size: 33.3px; font-weight: 600; text-align: right; cursor: grab; }
+.order-table .dnd-chip { width: 100%; height: 80px; padding: 0 14px 0 0; border-radius: 0; background: transparent; color: #1C1C1B; font-size: 33.3px; font-weight: 600; text-align: right; cursor: grab; }
 .order-table .dnd-chip.dragging { opacity: .5; }
 .order-table .dnd-slot.correct .dnd-chip { background: #9DCFA3; color: #1C1C1B; }
 .order-table .dnd-slot.wrong .dnd-chip { background: #F4C7C3; color: #1C1C1B; }
@@ -735,18 +768,41 @@ button.hub-card:disabled { cursor: default; }
 #feedback-popup.fb-q6 { left: 222px; bottom: 150px; width: 807px; min-height: 136px; padding: 22px 40px 18px; }
 
 /* ---- 25 · q7, 26 · q8 ---- */
-[data-sid="q7"] .q-card { top: 167px; right: 118px; width: 1250px; }
-[data-sid="q8"] .q-card { top: 167px; right: 118px; width: 1400px; }   /* the first answer stays on one line ("במציאות" no longer wraps alone) */
+[data-sid="q7"] .q-card { top: 167px; right: 118px; width: 1560px; }   /* the question fits on one line; it ends well above the teacher's head */
+[data-sid="q7"] .q-body { white-space: nowrap; }
+[data-sid="q7"] .q-opt + .q-opt { margin-top: 30px; }   /* more air between the answers */
+[data-sid="q8"] .q-card { top: 167px; right: 118px; width: 1400px; }
+[data-sid="q8"] .q-opt + .q-opt { margin-top: 30px; }   /* more air between the answers */   /* the first answer stays on one line ("במציאות" no longer wraps alone) */
 .q7-teacher { left: 0; top: 380px; width: 551px; height: 700px; z-index: 2; }   /* fills the empty bottom-left of the panel; the feedback popup may cover it */
 [data-sid="q7"] .btn-check, [data-sid="q8"] .btn-check { left: 580px; }   /* clear of the teacher */
 #feedback-popup.fb-q7, #feedback-popup.fb-q8 { left: 580px; }
 
 /* ---- 27 · finish (frame 23) ---- */
-.fin-banner { left: 640px; top: 0; width: 1280px; height: 239px; }
-.fin-text { position: absolute; right: 80px; top: 33px; width: 1120px; white-space: nowrap; margin: 0; font-size: 33.3px; font-weight: 600; line-height: 40px; text-align: right; }
+.fin-banner { left: 796px; top: 0; width: 1124px; height: 239px; }   /* the art at its own size (not stretched); the longest line is about 950 px wide */
+.fin-text { position: absolute; right: 80px; top: 11px; width: 1120px; white-space: nowrap; margin: 0; font-size: 33.3px; font-weight: 600; line-height: 50px; text-align: right; }
 .fin-btn { position: absolute; left: 855px; top: 694px; width: 227px; height: 155px; padding: 0 0 6px; border: none; background: url('assets/images/ui-btn-check.png') center / 100% 100% no-repeat; color: #fff; font-size: 40px; font-weight: 700; cursor: pointer; z-index: 12; }
 .fin-btn:hover { filter: brightness(1.15); }
 
+/* "כאן" link inside a feedback (question 5, after two wrong answers) */
+#feedback-popup .fb-link { border: none; background: none; padding: 0; font: inherit; font-weight: 800; color: #6FC3FF; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+#feedback-popup .fb-link:hover, #feedback-popup .fb-link:focus-visible { color: #fff; }
+
+#img-zoom-body .q1-graph.zoom-clone { zoom: 1.4; }   /* 680 px tall x 1.4 = 952, inside the 1000 px panel */
+
+/* ---- 13 · q3: the stem is two lines ("השוו את נפח המים שנאגרו בכל אחת מכוסות המדידה." / "מהי המסקנה…"): slightly smaller type so the first line fits beside the picture */
+[data-sid="q3"] .q-body { font-size: 39.4px; white-space: nowrap; }
+
+/* Final score window (screen 27): opens after "סיימתי". Box: 872 x 494 at (566, 323), measured from the storyboard's slide 48 note. */
+.score-modal { position: absolute; inset: 0; z-index: 300; background: rgba(0, 0, 0, .62); }
+.score-modal[hidden] { display: none; }
+.score-modal:focus { outline: none; }
+.score-box { position: absolute; left: 566px; top: 323px; width: 872px; height: 494px; box-sizing: border-box; padding: 0 70px; background: #fff; border: 4px solid #000; border-radius: 60px; display: flex; flex-direction: column; justify-content: center; text-align: center; color: #000; }
+.score-box p { margin: 0; }
+.score-title { font-size: 44px; font-weight: 800; line-height: 1.3; }
+.score-line { font-size: 76px; font-weight: 800; line-height: 1.25; margin-top: 4px; }
+.score-note { font-size: 38px; font-weight: 400; line-height: 1.4; margin-top: 52px; }
+.score-close { position: absolute; left: -26px; top: -26px; width: 84px; height: 84px; padding: 0; border: none; background: url('assets/images/ui-close.png') center / contain no-repeat; cursor: pointer; }
+.score-close:hover { filter: brightness(1.25); }
 /* ---- 28 · return (not in the storyboard; same black "back to Moodle" screen as the Laguna lomda) ---- */
 [data-sid="return"] { background: #000; }
 .return-stage {

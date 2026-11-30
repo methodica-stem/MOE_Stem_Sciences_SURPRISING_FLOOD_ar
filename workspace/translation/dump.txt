@@ -1,0 +1,726 @@
+# flood_he.xlf: 492 units, 351 unique sources, 29 screens, 460 sentence runs
+
+## FLOOD-00  Module chrome (outside any screen) (Chrome)
+FLOOD-00-001 | other | 'השיטפון המפתיע'
+FLOOD-00-002 | accessibility-label | 'תצוגה מוגדלת'
+    GL: תצוגה מוגדלת = عرض مكبّر
+FLOOD-00-003 | accessibility-label | 'סגירה'
+    GL: סגירה = إغلاق
+FLOOD-00-004 | accessibility-label | 'תצוגה חוזרת'
+    GL: תצוגה חוזרת = إعادة العرض ?
+FLOOD-00-005 | body-text | 'נבחר. בחרו מקום ריק והקישו Enter.'
+    GL: בחרו = اختاروا
+FLOOD-00-006 | body-text | 'הוצב במקום.'
+FLOOD-00-007 | accessibility-label | 'הפעלה או השהיה'
+FLOOD-00-008 | accessibility-label | 'סרגל התקדמות'
+    GL: סרגל התקדמות = شريط التقدّم
+FLOOD-00-009 | accessibility-label | 'כתוביות'
+FLOOD-00-010 | accessibility-label | 'השתקה'
+    GL: השתקה = كتم الصوت
+FLOOD-00-011 | accessibility-label | 'עוצמת שמע'
+    GL: עוצמת שמע = مستوى الصوت
+FLOOD-00-012 | accessibility-label | 'מסך מלא'
+    GL: מסך מלא = شاشة كاملة
+
+## FLOOD-01  פתיחה (opening)
+FLOOD-01-001 | accessibility-label | 'משרד החינוך, מינהל חדשנות וטכנולוגיה'
+FLOOD-01-002 | main-heading |  = same as FLOOD-00-001 'השיטפון המפתיע'
+FLOOD-01-003 | body-text | 'האם זה רק עניין של קרקע?'
+    GL: קרקע = تربة ?
+FLOOD-01-004 | body-text | 'הטיול עומד להתחיל, אבל משהו בלתי צפוי קורה.'
+FLOOD-01-005 | button-label | 'לחצו וגלו!'
+    GL: לחצו = انقروا
+
+## FLOOD-02  סרטון פתיחה – הטיול נדחה (video)
+FLOOD-02-001 | video-caption | 'יש תחזית לשיטפון בנחל.'
+FLOOD-02-002 | video-caption | 'הגשם יֵרֵד לזמן קצר אך בעוצמה חזקה מאוד,'
+    GL: חזקה = قوّة
+FLOOD-02-003 | video-caption | 'והמים עלולים לגרום לשיטפון מסוכן.'
+FLOOD-02-004 | video-caption | 'אנחנו חייבים לדחות את הטיול.'
+FLOOD-02-005 | video-caption | 'החלמוניות עוד יפרחו,'
+FLOOD-02-006 | video-caption | 'חשוב יותר לדחות את הטיול'
+FLOOD-02-007 | video-caption | 'כי חובה לשמור על הנחיות הבטיחות.'
+FLOOD-02-008 | video-caption | 'רגע, אבל איך בכלל נוצר שיטפון במדבר?'
+    GL: שיטפון = فيضان مفاجئ ?
+FLOOD-02-009 | video-caption | 'שאלה מצוינת, בדיוק את זה ננסה לגלות.'
+    GL: שאלה = سؤال
+FLOOD-02-010 | video-caption | 'אבל קודם, בואו נצפה איך נראה שיטפון.'
+    GL: שיטפון = فيضان مفاجئ ?
+FLOOD-02-011 | video-caption | 'ראינו איך שיטפון נִרְאֶה.'
+    GL: שיטפון = فيضان مفاجئ ?
+FLOOD-02-012 | video-caption | 'לפני שנבדוק מדוע גשם קצר וחזק עלול לגרום לשיטפון,'
+    GL: גשם = مطر ?
+FLOOD-02-013 | video-caption | 'בואו נבחן את השאלה:'
+FLOOD-02-014 | video-caption | 'מה גורם לגשמים קצרים וחזקים?'
+FLOOD-02-015 | video-caption | 'האם זה קשור להתחממות כדור הארץ?'
+    GL: כדור הארץ = الكرة الأرضيّة
+FLOOD-02-016 | video-caption | 'אם כדור הארץ מתחמם,'
+    GL: כדור הארץ = الكرة الأرضيّة
+FLOOD-02-017 | video-caption | 'אז איך יכול להיות שיורד גשם?'
+    GL: גשם = مطر ?
+FLOOD-02-018 | video-caption | 'כדי להשיב על השאלה'
+FLOOD-02-019 | video-caption | 'נפנה אל השירות הַמֵּטֵאוֹרוֹלוֹגִי.'
+FLOOD-02-020 | body-text | 'תלמידי כיתה ה׳ בבית הספר "נאות המדבר" מתרגשים לקראת הטיול לרכס בוקר,'
+FLOOD-02-021 | body-text | 'שם יוכלו לראות את פריחת '
+FLOOD-02-022 | button-label |  <- 'החלמוניות'
+FLOOD-02-023 | popup-content | 'החלמונית הגדולה'
+FLOOD-02-024 | popup-content | 'היא פרח בר צהוב הפורח'
+FLOOD-02-025 | popup-content | 'בסתיו, אחרי הגשם הראשון.'
+FLOOD-02-026 | popup-content | 'שמה ניתן לה בשל צבעה,'
+FLOOD-02-027 | popup-content | 'המזכיר חלמון של ביצה.'
+FLOOD-02-028 | body-text |  <- ', אלא שאז נכנסת המנהלת לכיתה עם הודעה חשובה...'
+FLOOD-02-029 | accessibility-label | 'הפעלת הסרטון'
+    GL: הפעלת הסרטון = تشغيل الفيديو
+FLOOD-02-030 | accessibility-label | 'חזרה'
+    GL: חזרה = العودة
+FLOOD-02-031 | accessibility-label | 'המשך'
+    GL: המשך = التالي
+
+## FLOOD-03  המטאורולוגי וגרף מגמות (explain)
+FLOOD-03-001 | body-text | 'בשירות הַמֵּטֵאוֹרוֹלוֹגִי מודדים את מזג האוויר מדי יום, במשך עשרות שנים.'
+    GL: האוויר = الهواء; שנים = السنوات; יום = يوم
+FLOOD-03-002 | body-text | 'כשיש הרבה נתונים שנאספו לאורך זמן, אפשר לבנות מודל.'
+    GL: מודל = نموذج; זמן = الزمن
+FLOOD-03-003 | body-text | 'אחד המודלים האלה הוא '
+FLOOD-03-004 | button-label |  <- 'גרף מגמות'
+    GL: גרף = خطّ بيانيّ
+FLOOD-03-005 | popup-content | 'מגמה'
+FLOOD-03-006 | popup-content |  <- ' היא הכיוון הכללי שאליו הדברים'
+FLOOD-03-007 | popup-content | 'מתפתחים לאורך זמן.'
+    GL: זמן = الزمن
+FLOOD-03-008 | popup-content | 'לדוגמה:'
+FLOOD-03-009 | popup-content |  <- ' אם משהו ממשיך לעלות,'
+FLOOD-03-010 | popup-content | 'זו מגמה עולה ואם הוא יורד, זו מגמה יורדת.'
+FLOOD-03-011 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-03-012 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-04  ישומון – גרף עוצמת הגשם (applet)
+FLOOD-04-001 | body-text | 'הגרף שלפניכם מציג אירועי גשם קצרים וחזקים לאורך השנים.'
+    GL: גשם = مطر ?
+FLOOD-04-002 | body-text | 'לחצו על הגרף כדי לצפות בנתונים.'
+    GL: לחצו = انقروا
+FLOOD-04-003 | accessibility-label | 'גרף: השינוי בעוצמת הגשם במרכז הארץ לאורך עשורים'
+    GL: גרף = خطّ بيانيّ
+FLOOD-04-004 | body-text | 'מקור: הגרף מבוסס על נתונים שפורסמו בדו"ח "ניתוח מגמות אקלימיות ואירועי קיצון בישראל לאורך המאה ה-21", מדינת ישראל, משרד התחבורה והשירות המטאורולוגי, שנת תשפ"ד'
+FLOOD-04-005 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-04-006 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+FLOOD-04-007 | other | 'גרף - השינוי בעוצמת הגשם במרכז הארץ'
+    GL: גרף = خطّ بيانيّ
+FLOOD-04-008 | main-heading | 'השינוי בעוצמת הגשם במרכז הארץ לאורך עשורים'
+FLOOD-04-009 | button-label | 'הבא'
+    GL: הבא = التالي
+FLOOD-04-010 | body-text | 'עוצמת הגשם'
+FLOOD-04-011 | body-text | 'שנים'
+    GL: שנים = السنوات
+FLOOD-04-012 | body-text | 'עמודת הבסיס'
+FLOOD-04-013 | body-text |  <- ' בגרף היא נקודת ההתחלה, שמראה כמה גשם יורד בדרך כלל. כך אפשר להשוות אליה את השנים האחרות שמוצגות בגרף ולראות אם עוצמת הגשם השתנתה מהרגיל.'
+    GL: גשם = مطر ?
+FLOOD-04-014 | body-text | 'עיינו בגרף כדי לענות על השאלה הבאה.'
+FLOOD-04-015 | other | 'בסיס'
+    GL: בסיס = قاعدة
+FLOOD-04-016 | other | '(צפוי)'
+FLOOD-04-017 | body-text | 'זהו את הציר האופקי ('
+FLOOD-04-018 | body-text |  <- 'בירוק'
+FLOOD-04-019 | body-text |  <- ') – הוא מציג את '
+FLOOD-04-020 | body-text |  <- 'השנים'
+FLOOD-04-021 | body-text |  <- ', כלומר את התקופות שנמדדו.'
+FLOOD-04-022 | body-text | 'כעת הביטו בציר האנכי ('
+FLOOD-04-023 | body-text |  <- 'בכחול'
+FLOOD-04-024 | body-text |  <-  = same as FLOOD-04-019 ') – הוא מציג את '
+FLOOD-04-025 | body-text |  <- 'אחוז השינוי'
+    GL: אחוז = نسبة مئويّة
+FLOOD-04-026 | body-text |  <- ' בעוצמת הגשם, בהשוואה לשנת הבסיס. שנת בסיס היא השנה שממנה מתחילים את ההשוואה.'
+    GL: מתחילים = هيّا نبدأ; בסיס = قاعدة
+FLOOD-04-027 | body-text | 'הנה הנתונים. כל עמודה מציגה תקופה אחת – השוו כל אחת מהן ל'
+FLOOD-04-028 | body-text |  = same as FLOOD-04-012 'עמודת הבסיס'
+FLOOD-04-029 | other | 'התחילו מחדש'
+    GL: התחילו = ابدؤوا
+FLOOD-04-030 | other |  = same as FLOOD-04-009 'הבא'
+
+## FLOOD-05  שאלה 1 – מגמת עוצמת הגשם (question)
+FLOOD-05-001 | accessibility-label | 'גרף עמודות: השינוי בעוצמת הגשם במרכז הארץ לאורך עשורים. בסיס 7%, 1990-2000 16%, 2000-2010 24%, 2010-2020 33%, 2020-2030 (צפוי) 42%.'
+    GL: בסיס = قاعدة; גרף = خطّ بيانيّ
+FLOOD-05-002 | body-text |  = same as FLOOD-04-008 'השינוי בעוצמת הגשם במרכז הארץ לאורך עשורים'
+FLOOD-05-003 | body-text |  = same as FLOOD-04-015 'בסיס'
+FLOOD-05-004 | body-text |  = same as FLOOD-04-016 '(צפוי)'
+FLOOD-05-005 | body-text |  = same as FLOOD-04-011 'שנים'
+FLOOD-05-006 | body-text | 'עוצמת'
+FLOOD-05-007 | body-text | 'הגשמים'
+FLOOD-05-008 | accessibility-label | 'הגדלת הגרף'
+FLOOD-05-009 | main-heading | 'שאלה 1:'
+    GL: שאלה = سؤال
+FLOOD-05-010 | body-text | 'על פי הנתונים שמוצגים בגרף - מה אפשר להסיק'
+FLOOD-05-011 | body-text | 'על המגמה של השינוי בעוצמת הגשם בישראל?'
+FLOOD-05-012 | body-text | 'סמנו את התשובה הנכונה.'
+    GL: סמנו את התשובה הנכונה = اختاروا الإجابة الصحيحة
+FLOOD-05-013 | accessibility-label | 'אפשרויות תשובה'
+    GL: אפשרויות תשובה = خيارات الإجابة
+FLOOD-05-014 | body-text | 'עוצמת אירועי הגשם הקיצוניים נשארה יציבה'
+FLOOD-05-015 | body-text | 'לאורך כל התקופות.'
+FLOOD-05-016 | body-text | 'אירועי הגשם הקיצוניים הופכים חלשים יותר'
+FLOOD-05-017 | body-text | 'ככל שהשנים עוברות.'
+FLOOD-05-018 | body-text | 'אין קשר ברור בין השנים לבין עוצמת אירועי'
+    GL: קשר = علاقة
+FLOOD-05-019 | body-text | 'הגשם הקיצוניים.'
+FLOOD-05-020 | body-text | 'יש עלייה בעוצמת אירועי הגשם הקיצוניים'
+FLOOD-05-021 | body-text | 'לאורך התקופות המוצגות.'
+FLOOD-05-022 | body-text | 'השינויים בעוצמות הגשם הקיצוני'
+FLOOD-05-023 | body-text | 'מתרחשים באופן אקראי, ללא מגמה ברורה.'
+    GL: ללא = دون
+FLOOD-05-024 | button-label | 'האם צדקתי?'
+    GL: צדקתי = هل إجابتي صحيحة
+FLOOD-05-025 | retry-feedback | 'זו אינה התשובה.'
+    GL: זו אינה התשובה = هذه ليست الإجابة
+FLOOD-05-026 | retry-feedback | 'חזרו לגרף ועקבו אחר הנתונים משמאל לימין. האם אתם מזהים כיוון כללי של שינוי?'
+    GL: כיוון = اتّجاه; שינוי = تغيّر; אחר = آخر
+FLOOD-05-027 | correct-feedback | 'צדקת!'
+    GL: צדקת = إجابتك صحيحة
+FLOOD-05-028 | correct-feedback | 'עוצמת אירועי הגשם הקיצוניים עולה לאורך התקופות המוצגות.'
+FLOOD-05-029 | incorrect-feedback | 'זו טעות, כל הכבוד על הניסיון.'
+    GL: כל הכבוד על הניסיון = كلّ الاحترام على المحاولة; זו טעות = هذا خطأ
+FLOOD-05-030 | incorrect-feedback |  = same as FLOOD-05-028 'עוצמת אירועי הגשם הקיצוניים עולה לאורך התקופות המוצגות.'
+FLOOD-05-031 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-05-032 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-06  סרטון – המורה מציגה מודל תרשים (video)
+FLOOD-06-001 | video-caption | 'אז באמת רואים שעוצמת הגשם עלתה... אבל איך זה קשור להתחממות כדור הארץ?'
+    GL: כדור הארץ = الكرة الأرضيّة
+FLOOD-06-002 | video-caption | 'כשכדור הארץ מתחמם, מתרחשים שינויים באוויר שאנחנו לא יכולים להבחין בהם. לכן, במקרה זה נשתמש במודל מסוג תרשים כדי לבחון את ההשערה.'
+FLOOD-06-003 | accessibility-label |  = same as FLOOD-02-029 'הפעלת הסרטון'
+FLOOD-06-004 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-06-005 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-07  תרשים: התחממות וגשם (explain)
+FLOOD-07-001 | body-text | 'התבוננו במודל המוצג בתרשים כדי לענות על השאלה הבאה:'
+FLOOD-07-002 | accessibility-label | 'תרשים: מצב עכשווי ועתידי (התחממות האוויר): על כל עלייה של מעלה צלזיוס אחת יש אפשרות להוספת של 7% כמות אדי המים, כך נוצרים גשמים כבדים יותר. מצב טבעי (ללא התערבות אדם): אוויר חם יותר עולה ליצירת עננים ואז יורד גשם.'
+    GL: אדי המים = بخار الماء; האוויר = الهواء; גשמים = أمطار ?; כמות = كمية; גשם = مطر ?; ללא = دون
+FLOOD-07-003 | body-text | 'מצב עכשווי ועתידי (התחממות האוויר)'
+    GL: האוויר = الهواء
+FLOOD-07-004 | body-text | 'מצב טבעי (ללא התערבות אדם)'
+    GL: ללא = دون
+FLOOD-07-005 | body-text | 'על כל עלייה של מעלה צלזיוס'
+FLOOD-07-006 | body-text | 'אחת יש אפשרות להוספת'
+FLOOD-07-007 | body-text | 'של '
+FLOOD-07-008 | body-text |  <- ' כמות אדי המים...'
+    GL: אדי המים = بخار الماء; כמות = كمية
+FLOOD-07-009 | body-text | 'אוויר חם יותר עולה'
+    GL: אוויר = هواء
+FLOOD-07-010 | body-text | 'ליצירת עננים...'
+FLOOD-07-011 | body-text | 'כך נוצרים גשמים כבדים יותר'
+    GL: גשמים = أمطار ?
+FLOOD-07-012 | body-text | 'ואז יורד גשם...'
+    GL: גשם = مطر ?
+FLOOD-07-013 | body-text | 'מתוך: דוח שנתי 2025, היערכות מדינת ישראל לשינוי אקלים.'
+    GL: אקלים = مناخ ?
+FLOOD-07-014 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-07-015 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-08  שאלה 2 – הסבר לגשם חזק (question)
+FLOOD-08-001 | button-label | 'לצפייה במודל לחץ כאן'
+    GL: לחץ = ضغط
+FLOOD-08-002 | main-heading | 'שאלה 2:'
+    GL: שאלה = سؤال
+FLOOD-08-003 | body-text | 'לפי המודל (מסוג תרשים), מהו ההסבר לעלייה באירועי גשם חזקים וקצרים בעקבות התחממות כדור הארץ?'
+    GL: כדור הארץ = الكرة الأرضيّة; גשם = مطر ?
+FLOOD-08-004 | body-text |  = same as FLOOD-05-012 'סמנו את התשובה הנכונה.'
+FLOOD-08-005 | accessibility-label |  = same as FLOOD-05-013 'אפשרויות תשובה'
+FLOOD-08-006 | body-text | 'בגלל התחממות כדור הארץ האוויר מתחמם ולכן הוא מכיל יותר אדי מים,'
+    GL: כדור הארץ = الكرة الأرضيّة; אדי מים = بخار الماء ?; האוויר = الهواء
+FLOOD-08-007 | body-text | 'וכשהוא מתקרר בגבהים, יורד גשם חזק.'
+    GL: גשם = مطر ?
+FLOOD-08-008 | body-text | 'בגלל התחממות כדור הארץ נוצרים הרבה מאוד עננים שממטירים גשם ללא הפסקה בכל מקום.'
+    GL: כדור הארץ = الكرة الأرضيّة; גשם = مطر ?; ללא = دون
+FLOOD-08-009 | body-text | 'בגלל התחממות כדור הארץ המים מתאדים מהר יותר, אך אינם יכולים להתעבות'
+    GL: כדור הארץ = الكرة الأرضيّة; מתאדים = يتبخّر
+FLOOD-08-010 | body-text | 'בגלל הטמפרטורה הגבוהה.'
+FLOOD-08-011 | body-text | 'בגלל התחממות כדור הארץ הרוחות נחלשות, ולכן ענני הגשם נשארים במקום אחד ומורידים גשם קיצוני.'
+    GL: כדור הארץ = الكرة الأرضيّة; גשם = مطر ?
+FLOOD-08-012 | button-label |  = same as FLOOD-05-024 'האם צדקתי?'
+FLOOD-08-013 | retry-feedback |  = same as FLOOD-05-025 'זו אינה התשובה.'
+FLOOD-08-014 | retry-feedback | 'התבוננו שוב באיור: מה קורה לכמות אדי המים באוויר כשהטמפרטורה עולה?'
+    GL: אדי המים = بخار الماء
+FLOOD-08-015 | correct-feedback |  = same as FLOOD-05-027 'צדקת!'
+FLOOD-08-016 | correct-feedback | 'כשאוויר מתחמם גם כדור הארץ מתחמם. אוויר חם יכול להכיל בתוכו יותר אדי מים. אחר‑כך, כשהאוויר מתקרר בבת אחת, כל המים שהוא הכיל משתחררים ויורדים כגשם חזק מאוד.'
+    GL: כדור הארץ = الكرة الأرضيّة; אדי מים = بخار الماء ?; אוויר = هواء; אחר = آخر
+FLOOD-08-017 | incorrect-feedback |  = same as FLOOD-05-029 'זו טעות, כל הכבוד על הניסיון.'
+FLOOD-08-018 | incorrect-feedback |  = same as FLOOD-08-016 'כשאוויר מתחמם גם כדור הארץ מתחמם. אוויר חם יכול להכיל בתוכו יותר אדי מים. אחר‑כך, כשהאוויר מתקרר בבת אחת, כל המים שהוא הכיל משתחררים ויורדים כגשם חזק מאוד.'
+FLOOD-08-019 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-08-020 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-09  השערות התלמידים (tiles)
+FLOOD-09-001 | body-text | 'ראינו את הקשר בין התחממות כדור הארץ ובין העלייה'
+    GL: כדור הארץ = الكرة الأرضيّة
+FLOOD-09-002 | body-text | 'באירועי גשם קצרים. אבל מדוע גשם של כמה שעות בלבד'
+    GL: שעות = ساعات; גשם = مطر ?
+FLOOD-09-003 | body-text | 'יכול לגרום לשיטפונות רבים?'
+FLOOD-09-004 | body-text | 'לחצו על תמונות התלמידים והתלמידות וגלו מה היו ההשערות שלהם.'
+    GL: לחצו = انقروا
+FLOOD-09-005 | accessibility-label | 'לחצו לשמיעת ההשערה של נועה'
+    GL: לחצו = انقروا
+FLOOD-09-006 | popup-content | 'נועה:'
+FLOOD-09-007 | popup-content | '"אולי רוחות חזקות יכולות לגרום לשיטפון כי הן מעיפות את המים".'
+FLOOD-09-008 | accessibility-label | 'לחצו לשמיעת ההשערה של עומר'
+    GL: לחצו = انقروا
+FLOOD-09-009 | popup-content | 'עומר:'
+FLOOD-09-010 | popup-content | '"אולי בגלל שהמים זורמים בערוצי הנחלים"'
+FLOOD-09-011 | accessibility-label | 'לחצו לשמיעת ההשערה של אדם'
+    GL: לחצו = انقروا
+FLOOD-09-012 | popup-content | 'אדם:'
+FLOOD-09-013 | popup-content | '"אולי זה קשור לסוג הקרקע.'
+FLOOD-09-014 | popup-content | 'למדנו שיש כל מיני סוגי קרקעות".'
+FLOOD-09-015 | accessibility-label | 'לחצו לשמיעת ההשערה של איה'
+    GL: לחצו = انقروا
+FLOOD-09-016 | popup-content | 'איה:'
+FLOOD-09-017 | popup-content | '"כשטיילתי פעם בנגב שמתי לב כי הנחלים צרים ועמוקים. אולי זו הסיבה להיווצרות שיטפונות".'
+FLOOD-09-018 | accessibility-label | 'לחצו לשמיעת ההשערה של תומר'
+    GL: לחצו = انقروا
+FLOOD-09-019 | popup-content | 'תומר:'
+FLOOD-09-020 | popup-content | '"אני חושב שזה אולי שילוב של כמה דברים...'
+FLOOD-09-021 | popup-content | 'אבל אני לא בטוח".'
+FLOOD-09-022 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-09-023 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-10  סרטון – הגיע הזמן לבדוק (video)
+FLOOD-10-001 | video-caption | 'כל ההשערות שלכם מצוינות. עכשיו הגיע הזמן לבדוק אותן ולגלות אילו גורמים באמת משפיעים על היווצרות שיטפון.'
+    GL: שיטפון = فيضان مفاجئ ?; גורמים = عوامل
+FLOOD-10-002 | accessibility-label |  = same as FLOOD-02-029 'הפעלת הסרטון'
+FLOOD-10-003 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-10-004 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-11  גורמים אפשריים – בחירת השערה ראשונה (hub)
+FLOOD-11-001 | body-text | 'שיטפונות הם תופעה מהירה ומסוכנת, ולפיכך אי אפשר לחקור אותם מקרוב כאשר הם מתרחשים.'
+FLOOD-11-002 | body-text | 'כדי לחקור את התופעה בבטחה ניעזר במודלים –  כלים שעוזרים לנו לראות את השינויים בצורה ברורה.'
+    GL: כלים = أدوات
+FLOOD-11-003 | body-text | 'על הלוח מוצגים שני גורמים שהעליתם בהשערות שלכם. עכשיו נבדוק כל אחת מהן בעזרת מודל.'
+    GL: גורמים = عوامل; מודל = نموذج
+FLOOD-11-004 | body-text | 'לחצו על ההשערה הראשונה כדי להתחיל.'
+    GL: לחצו = انقروا
+FLOOD-11-005 | body-text | 'ערוצי הנחלים צרים ויבשים'
+FLOOD-11-006 | body-text | 'סוג הקרקע בנגב'
+FLOOD-11-007 | accessibility-label |  = same as FLOOD-11-005 'ערוצי הנחלים צרים ויבשים'
+FLOOD-11-008 | accessibility-label |  = same as FLOOD-11-006 'סוג הקרקע בנגב'
+FLOOD-11-009 | body-text | 'שימו'
+FLOOD-11-010 | body-text |  <- ' שיטפונות בנגב הם תופעה שנגרמת מכמה גורמים שפועלים יחד ומשפיעים זה על זה.'
+    GL: גורמים = عوامل
+FLOOD-11-011 | body-text | 'לכן חשוב שנבדוק את כל ההשערות, לא השערה אחת בלבד.'
+    GL: השערה = الفرضيّة
+FLOOD-11-012 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+
+## FLOOD-12  הדמיה – סוגי קרקע וחלחול (applet)
+FLOOD-12-001 | body-text | 'כדי לבדוק את ההשערה הזאת, צריך לראות מה קורה למים כאשר הם מגיעים לסוגי קרקע שונים.'
+    GL: קרקע = تربة ?
+FLOOD-12-002 | body-text | 'אבל במציאות אי אפשר לראות מה מתרחש בתוך הקרקע, לכן נשתמש במודל מסוג הדמיה.'
+    GL: הדמיה = محاكاة
+FLOOD-12-003 | body-text | 'הפעילו את ההדמיה ועקבו אחר כמות המים שמחלחלת בכל סוג קרקע.'
+    GL: הפעילו את ההדמיה = شغّلوا المحاكاة; קרקע = تربة ?; כמות = كمية; אחר = آخر
+FLOOD-12-004 | body-text | 'השערה 1:'
+    GL: השערה = الفرضيّة
+FLOOD-12-005 | body-text |  <- ' סוג הקרקע בנגב אינו מאפשר חלחול מים דרכה.'
+    GL: מים = ماء
+FLOOD-12-006 | body-text | 'האם סוגי הקרקע בנגב משפיעים על היווצרות השיטפון?'
+FLOOD-12-007 | body-text | 'צפו בהדמיה ובדקו: כמה מים יחלחלו דרך כל אחד מסוגי הקרקע?'
+    GL: מים = ماء; דרך = طريقة
+FLOOD-12-008 | accessibility-label | 'הדמיה: כמה מים יחלחלו דרך כל אחד מסוגי הקרקע'
+    GL: הדמיה = محاكاة; מים = ماء; דרך = طريقة
+FLOOD-12-009 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-12-010 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+FLOOD-12-011 | other | 'הדמיה: סוגי קרקע וחלחול מים'
+    GL: סוגי קרקע = أنواع التربة ?; הדמיה = محاكاة; מים = ماء
+FLOOD-12-012 | accessibility-label |  = same as FLOOD-02-029 'הפעלת הסרטון'
+
+## FLOOD-13  שאלה 3 – מסקנה מניסוי הקרקע (question)
+FLOOD-13-001 | accessibility-label | 'תוצאות ההדמיה: כמות המים שנאספה בכוסות המדידה, מקרקע חרסיתית ועד קרקע חולית: 30, 100, 250 ו-480 סמ״ק.'
+    GL: קרקע = تربة ?; כמות = كمية
+FLOOD-13-002 | main-heading | 'שאלה 3:'
+    GL: שאלה = سؤال
+FLOOD-13-003 | body-text | 'בחנו אחר כמויות המים המצטברות בכוסות המדידה.'
+    GL: אחר = آخر
+FLOOD-13-004 | body-text | 'מהי המסקנה מתוצאות הניסוי?'
+FLOOD-13-005 | body-text |  = same as FLOOD-05-012 'סמנו את התשובה הנכונה.'
+FLOOD-13-006 | accessibility-label |  = same as FLOOD-05-013 'אפשרויות תשובה'
+FLOOD-13-007 | body-text | 'ככל שאחוז החול בקרקע גבוה יותר,'
+FLOOD-13-008 | body-text | 'כמות המים שֶׁחִלְחֲלָה קטנה יותר.'
+    GL: כמות = كمية
+FLOOD-13-009 | body-text | 'ככל שאחוז החול בקרקע נמוך יותר,'
+FLOOD-13-010 | body-text | 'כמות המים שֶׁחִלְחֲלָה גדולה יותר.'
+    GL: כמות = كمية
+FLOOD-13-011 | body-text | 'ככל שאחוז החרסית בקרקע גבוה יותר,'
+FLOOD-13-012 | body-text |  = same as FLOOD-13-008 'כמות המים שֶׁחִלְחֲלָה קטנה יותר.'
+FLOOD-13-013 | body-text | 'ככל שאחוז החרסית בקרקע נמוך יותר,'
+FLOOD-13-014 | body-text |  = same as FLOOD-13-008 'כמות המים שֶׁחִלְחֲלָה קטנה יותר.'
+FLOOD-13-015 | button-label |  = same as FLOOD-05-024 'האם צדקתי?'
+FLOOD-13-016 | retry-feedback | 'נסו שוב.'
+FLOOD-13-017 | retry-feedback | 'התבוננו בתוצאות הניסוי והשוו בין כמות המים שחלחלה בקרקע החולית לבין הכמות שחלחלה בקרקע החרסיתית. מה אתם רואים?'
+    GL: כמות = كمية
+FLOOD-13-018 | correct-feedback |  = same as FLOOD-05-027 'צדקת!'
+FLOOD-13-019 | correct-feedback | 'גרגירי החרסית זעירים מאוד, ולכן הקרקע החרסיתית דחוסה, בעלת נקבוביות קטנות, ומים מתקשים לעבור דרכה. לעומת זאת, חול הוא גרגירי, בעל נקבוביות גדולות, ולכן מאפשר חלחול מהיר יותר.'
+    GL: חול = رمل
+FLOOD-13-020 | incorrect-feedback |  = same as FLOOD-05-029 'זו טעות, כל הכבוד על הניסיון.'
+FLOOD-13-021 | incorrect-feedback |  = same as FLOOD-13-019 'גרגירי החרסית זעירים מאוד, ולכן הקרקע החרסיתית דחוסה, בעלת נקבוביות קטנות, ומים מתקשים לעבור דרכה. לעומת זאת, חול הוא גרגירי, בעל נקבוביות גדולות, ולכן מאפשר חלחול מהיר יותר.'
+FLOOD-13-022 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-13-023 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-14  גורמים אפשריים – ההשערה השנייה (hub)
+FLOOD-14-001 | body-text | 'ההשערה נבדקה! גילינו שבקרקע חרסיתית המים מְחַלְחֲלִים לאט יותר,'
+FLOOD-14-002 | body-text | 'ולכן היא תורמת להיווצרות שיטפון. נשארה לנו עוד השערה שמתייחסת לגורם של רוחב הנחל.'
+    GL: שיטפון = فيضان مفاجئ ?; השערה = الفرضيّة; רוחב = عرض
+FLOOD-14-003 | body-text | "לחצו על 'ערוצי הנחלים' ובואו נחקור!"
+    GL: לחצו = انقروا
+FLOOD-14-004 | body-text |  = same as FLOOD-11-005 'ערוצי הנחלים צרים ויבשים'
+FLOOD-14-005 | body-text |  = same as FLOOD-11-006 'סוג הקרקע בנגב'
+FLOOD-14-006 | accessibility-label |  = same as FLOOD-11-005 'ערוצי הנחלים צרים ויבשים'
+FLOOD-14-007 | accessibility-label | 'סוג הקרקע בנגב — הושלם'
+FLOOD-14-008 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+
+## FLOOD-15  נחלי המדבר – תמונות (explain)
+FLOOD-15-001 | body-text | 'כדי לבדוק השערה זו, בואו נסתכל מקרוב על כמה נחלים במדבר בישראל. התבוננו בערוצי הנחלים, מה משותף להם?'
+    GL: השערה = الفرضيّة
+FLOOD-15-002 | body-text | 'השערה 2:'
+    GL: השערה = الفرضيّة
+FLOOD-15-003 | body-text |  <- ' נחלי המדבר צרים ויבשים רוב השנה, ולכן יש בהם זרימה חזקה של מים.'
+    GL: זרימה = جريان ?; חזקה = قوّة; מים = ماء
+FLOOD-15-004 | accessibility-label | 'נַחַל דַּרְגָּה, מדבר יהודה'
+FLOOD-15-005 | accessibility-label | 'הגדלת התמונה'
+    GL: הגדלת התמונה = تكبير الصورة
+FLOOD-15-006 | accessibility-label | 'נַחַל צָפִית, מדבר יהודה'
+FLOOD-15-007 | accessibility-label |  = same as FLOOD-15-005 'הגדלת התמונה'
+FLOOD-15-008 | body-text |  = same as FLOOD-15-004 'נַחַל דַּרְגָּה, מדבר יהודה'
+FLOOD-15-009 | body-text |  = same as FLOOD-15-006 'נַחַל צָפִית, מדבר יהודה'
+FLOOD-15-010 | accessibility-label |  = same as FLOOD-15-004 'נַחַל דַּרְגָּה, מדבר יהודה'
+FLOOD-15-011 | accessibility-label |  = same as FLOOD-15-006 'נַחַל צָפִית, מדבר יהודה'
+FLOOD-15-012 | body-text | 'צילום: אסתר ענבר / Wikimedia Commons'
+FLOOD-15-013 | body-text | 'צילום: ניקול סקיר / החברה להגנת הטבע'
+FLOOD-15-014 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-15-015 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-16  מעבר להדמיית הערוצים (explain)
+FLOOD-16-001 | body-text | 'ראינו שבשני הנחלים ערוץ הזרימה '
+FLOOD-16-002 | body-text |  <- 'צר'
+FLOOD-16-003 | body-text |  <- '. אבל האם רוחב הנחל באמת משפיע על זרימת המים בו?'
+    GL: רוחב = عرض
+FLOOD-16-004 | body-text | 'כדי לבחון את ההשערה הזו ניעזר שוב במודל, כי במציאות לא ניתן להיות בנחל או סמוך אליו בזמן שיטפון.'
+    GL: שיטפון = فيضان مفاجئ ?
+FLOOD-16-005 | body-text |  = same as FLOOD-15-004 'נַחַל דַּרְגָּה, מדבר יהודה'
+FLOOD-16-006 | body-text |  = same as FLOOD-15-006 'נַחַל צָפִית, מדבר יהודה'
+FLOOD-16-007 | accessibility-label |  = same as FLOOD-15-004 'נַחַל דַּרְגָּה, מדבר יהודה'
+FLOOD-16-008 | accessibility-label |  = same as FLOOD-15-006 'נַחַל צָפִית, מדבר יהודה'
+FLOOD-16-009 | body-text |  = same as FLOOD-15-012 'צילום: אסתר ענבר / Wikimedia Commons'
+FLOOD-16-010 | body-text |  = same as FLOOD-15-013 'צילום: ניקול סקיר / החברה להגנת הטבע'
+FLOOD-16-011 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-16-012 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-17  הדמיה – שלושה ערוצי נחל (applet)
+FLOOD-17-001 | body-text | 'ההדמיה שלפניכם מדמה שלושה ערוצי נחלים: ערוץ צר, בינוני ורחב.'
+FLOOD-17-002 | body-text | 'בכל התעלות תזרום אותה כמות מים, באותה עוצמה ובאותו הזמן.'
+    GL: כמות = كمية; מים = ماء
+FLOOD-17-003 | body-text | 'הפעילו וצפו במה שמשתנה.'
+FLOOD-17-004 | accessibility-label | 'הדמיה: שלושה ערוצי נחל, צר, בינוני ורחב'
+    GL: הדמיה = محاكاة; נחל = واد ?
+FLOOD-17-005 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-17-006 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+FLOOD-17-007 | other | 'הדמיה: שלושה ערוצי נחל'
+    GL: הדמיה = محاكاة; נחל = واد ?
+FLOOD-17-008 | body-text | 'התבוננו בשלושת הערוצים והשוו בין מהירות הזרימה וגובה המים.'
+    GL: מהירות = السرعة
+FLOOD-17-009 | accessibility-label |  = same as FLOOD-02-029 'הפעלת הסרטון'
+FLOOD-17-010 | button-label |  = same as FLOOD-04-029 'התחילו מחדש'
+
+## FLOOD-18  שאלה 4 – רוחב הנחל ומהירות הזרימה (question)
+FLOOD-18-001 | accessibility-label | 'תוצאת ההדמיה: שלושה ערוצי נחל, צר, בינוני ורחב, ובכל אחד זרימת מים.'
+    GL: מים = ماء; נחל = واد ?
+FLOOD-18-002 | accessibility-label | 'תוצאת ההדמיה: שלושה ערוצי נחל, צר, בינוני ורחב'
+    GL: נחל = واد ?
+FLOOD-18-003 | accessibility-label |  = same as FLOOD-15-005 'הגדלת התמונה'
+FLOOD-18-004 | main-heading | 'שאלה 4:'
+    GL: שאלה = سؤال
+FLOOD-18-005 | body-text | 'מהו הקשר בין רוחב הנחל ובין מהירות זרימת המים בו?'
+    GL: מהירות = السرعة; רוחב = عرض
+FLOOD-18-006 | body-text |  = same as FLOOD-05-012 'סמנו את התשובה הנכונה.'
+FLOOD-18-007 | accessibility-label |  = same as FLOOD-05-013 'אפשרויות תשובה'
+FLOOD-18-008 | body-text | 'בנחל רחב המים תמיד זורמים מהר יותר בגלל שהנחל גדול.'
+FLOOD-18-009 | body-text | 'רוחב הנחל אינו משפיע על מהירות הזרימה כלל.'
+    GL: מהירות = السرعة; רוחב = عرض
+FLOOD-18-010 | body-text | 'בנחל צר המים זורמים לאט יותר כי יש פחות מקום למים לנוע.'
+FLOOD-18-011 | body-text | 'בנחל צר המים זורמים מהר יותר כי הם מתרכזים בשטח קטן.'
+FLOOD-18-012 | button-label |  = same as FLOOD-05-024 'האם צדקתי?'
+FLOOD-18-013 | retry-feedback |  = same as FLOOD-13-016 'נסו שוב.'
+FLOOD-18-014 | retry-feedback | 'התבוננו בשלוש התעלות: באיזו תעלה המים זרמו מהר יותר?'
+FLOOD-18-015 | correct-feedback |  = same as FLOOD-05-027 'צדקת!'
+FLOOD-18-016 | correct-feedback | 'בערוץ צר המים מתרכזים בשטח קטן, ולכן זורמים במהירות ובעוצמה גבוהה. בערוץ רחב אותה כמות מים מתפזרת על שטח גדול יותר, ולכן הזרימה איטית וחלשה יותר. בנחלי הנגב הצרים, גשם חזק יכול ליצור במהירות זרימה עוצמתית ושיטפון.'
+    GL: זרימה = جريان ?; הנגב = النقب ?; כמות = كمية; מים = ماء; גשם = مطر ?; שטח = مساحة
+FLOOD-18-017 | incorrect-feedback |  = same as FLOOD-05-029 'זו טעות, כל הכבוד על הניסיון.'
+FLOOD-18-018 | incorrect-feedback |  = same as FLOOD-18-016 'בערוץ צר המים מתרכזים בשטח קטן, ולכן זורמים במהירות ובעוצמה גבוהה. בערוץ רחב אותה כמות מים מתפזרת על שטח גדול יותר, ולכן הזרימה איטית וחלשה יותר. בנחלי הנגב הצרים, גשם חזק יכול ליצור במהירות זרימה עוצמתית ושיטפון.'
+FLOOD-18-019 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-18-020 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-19  גורמים אפשריים – שתי ההשערות נבדקו (hub)
+FLOOD-19-001 | body-text | 'סיימנו לחקור את שלושת הגורמים בהשערות שלנו: עוצמת הגשם, סוג הקרקע ורוחב הנחל. גילינו שלכל אחד מהגורמים האלה יכולה להיות השפעה על היווצרות שיטפון.'
+    GL: שיטפון = فيضان مفاجئ ?; השפעה = تأثير
+FLOOD-19-002 | body-text |  = same as FLOOD-11-005 'ערוצי הנחלים צרים ויבשים'
+FLOOD-19-003 | body-text |  = same as FLOOD-11-006 'סוג הקרקע בנגב'
+FLOOD-19-004 | accessibility-label | 'ערוצי הנחלים צרים ויבשים — הושלם'
+FLOOD-19-005 | accessibility-label |  = same as FLOOD-14-007 'סוג הקרקע בנגב — הושלם'
+FLOOD-19-006 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-19-007 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-20  סרטון – מסלול המים והטאבלטים (video)
+FLOOD-20-001 | video-caption | 'לפני שנראה מה קורה כאשר שלושת הגורמים משתלבים יחד,'
+FLOOD-20-002 | video-caption | 'בואו נעקוב אחרי הדרך שהמים עוברים בשטח.'
+FLOOD-20-003 | video-caption | 'התבוננו בתמונה: בנגב יש אזורים גבוהים ונמוכים.'
+FLOOD-20-004 | video-caption | 'המים זורמים במורד ההר ומתנקזים אל ערוצי הנחלים.'
+FLOOD-20-005 | video-caption | 'ככל שהפרשי הגובה גדולים יותר,'
+FLOOD-20-006 | video-caption | 'כך המים זורמים מהר יותר מהאזורים הגבוהים אל הנמוכים.'
+FLOOD-20-007 | video-caption | 'ועכשיו הגיע הזמן לשלב את כל מה שחקרנו ולראות מה קורה בנחל.'
+FLOOD-20-008 | video-caption | 'התחלקו לקבוצות עם הטאבלטים ופתחו את ההדמיה.'
+FLOOD-20-009 | video-caption | 'וואו! אנחנו יכולים לשלוט בעוצמת הגשם הווירטואלי בטאבלט.'
+FLOOD-20-010 | accessibility-label |  = same as FLOOD-02-029 'הפעלת הסרטון'
+FLOOD-20-011 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-20-012 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-21  הדמיה – שילוב שלושת הגורמים (applet)
+FLOOD-21-001 | body-text | 'עד עכשיו חקרנו כל גורם בנפרד. אבל בטבע כל הגורמים פועלים יחד באותו הזמן.'
+FLOOD-21-002 | body-text | 'עכשיו נבדוק כיצד השילוב ביניהם משפיע על עוצמת השיטפון.'
+FLOOD-21-003 | body-text | 'בחרו את התנאים, הפעילו את הסימולציה וגלו מה יקרה למים?'
+    GL: בחרו = اختاروا
+FLOOD-21-004 | accessibility-label | 'מעבדת השיטפונות: בחירת עוצמת גשם, סוג קרקע וצורת נחל'
+    GL: קרקע = تربة ?; גשם = مطر ?; נחל = واد ?
+FLOOD-21-005 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-21-006 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+FLOOD-21-007 | other | 'מעבדת השיטפונות'
+FLOOD-21-008 | main-heading | 'מעבדת השיטפונות – מה יקרה בנחל שלכם?'
+FLOOD-21-009 | body-text | 'נסו שילובים שונים – האם בכל פעם תקבלו אותה תוצאה?'
+    GL: תוצאה = نتيجة
+FLOOD-21-010 | accessibility-label | 'תוצאת הניסוי'
+FLOOD-21-011 | body-text | 'כאן תראו מה קורה בנחל'
+FLOOD-21-012 | body-text | 'בחרו אפשרות אחת בכל אחד משלושת הגורמים, ולחצו על "הפעל"'
+    GL: בחרו = اختاروا
+FLOOD-21-013 | accessibility-label |  = same as FLOOD-00-010 'השתקה'
+FLOOD-21-014 | button-label | 'צפו שוב'
+FLOOD-21-015 | body-text | 'לא הצלחנו לטעון את הסרטון'
+FLOOD-21-016 | body-text | 'בחרו אפשרות אחת בכל גורם, ואז לחצו על "הפעל" וצפו מה קורה בנחל.'
+    GL: בחרו = اختاروا; לחצו = انقروا
+FLOOD-21-017 | body-text | 'עוצמת גשם '
+    GL: גשם = مطر ?
+FLOOD-21-018 | button-label |  <- 'קצר וחזק'
+FLOOD-21-019 | button-label | 'חלש'
+FLOOD-21-020 | body-text | 'סוג קרקע '
+    GL: קרקע = تربة ?
+FLOOD-21-021 | button-label |  <- 'חרסית'
+    GL: חרסית = طين ?
+FLOOD-21-022 | button-label | 'חול'
+    GL: חול = رمل
+FLOOD-21-023 | body-text | 'צורת נחל '
+    GL: נחל = واد ?
+FLOOD-21-024 | button-label |  <- 'רחב'
+FLOOD-21-025 | button-label |  = same as FLOOD-16-002 'צר'
+FLOOD-21-026 | body-text | 'בחרתם 0 מתוך 3 גורמים'
+    GL: גורמים = عوامل
+FLOOD-21-027 | button-label | 'הפעל'
+FLOOD-21-028 | other | 'אין זרימה'
+    GL: זרימה = جريان ?
+FLOOD-21-029 | other |  = same as FLOOD-21-028 'אין זרימה'
+FLOOD-21-030 | other | 'זרימה חלשה'
+    GL: זרימה = جريان ?
+FLOOD-21-031 | other | 'זרימה קצת יותר מהירה'
+    GL: זרימה = جريان ?
+FLOOD-21-032 | other |  = same as FLOOD-21-028 'אין זרימה'
+FLOOD-21-033 | other |  = same as FLOOD-21-028 'אין זרימה'
+FLOOD-21-034 | other | 'זרימה בינונית'
+    GL: זרימה = جريان ?
+FLOOD-21-035 | other | 'זרימה חזקה מאוד'
+    GL: זרימה = جريان ?; חזקה = قوّة
+FLOOD-21-036 | other |  = same as FLOOD-21-019 'חלש'
+FLOOD-21-037 | other |  = same as FLOOD-21-018 'קצר וחזק'
+FLOOD-21-038 | other |  = same as FLOOD-21-022 'חול'
+FLOOD-21-039 | other |  = same as FLOOD-21-021 'חרסית'
+FLOOD-21-040 | other |  = same as FLOOD-21-024 'רחב'
+FLOOD-21-041 | other |  = same as FLOOD-16-002 'צר'
+FLOOD-21-042 | other |  = same as FLOOD-21-027 'הפעל'
+FLOOD-21-043 | other | 'בחרתם {n} מתוך 3 גורמים'
+    GL: גורמים = عوامل
+FLOOD-21-044 | other | 'מוכנים! לחצו על "הפעל"'
+    GL: לחצו = انقروا
+FLOOD-21-045 | other |  = same as FLOOD-21-011 'כאן תראו מה קורה בנחל'
+FLOOD-21-046 | other | 'הכול מוכן!'
+FLOOD-21-047 | other |  = same as FLOOD-21-012 'בחרו אפשרות אחת בכל אחד משלושת הגורמים, ולחצו על "הפעל"'
+FLOOD-21-048 | other | 'לחצו על "הפעל" כדי לראות מה יקרה בנחל'
+    GL: לחצו = انقروا
+FLOOD-21-049 | other | 'הניסוי רץ...'
+FLOOD-21-050 | other | 'צפו במה שקורה בנחל'
+FLOOD-21-051 | other | 'נסו שילוב אחר'
+    GL: אחר = آخر
+FLOOD-21-052 | other | 'בחרו שילוב חדש והשוו'
+    GL: בחרו = اختاروا
+FLOOD-21-053 | other | 'הסרטון התחיל: {n}, {n}, {n}'
+FLOOD-21-054 | other | 'התוצאה: {n}'
+FLOOD-21-055 | accessibility-label | 'הפעלת שמע'
+FLOOD-21-056 | accessibility-label |  = same as FLOOD-00-010 'השתקה'
+
+## FLOOD-22  שאלה 5 – שילוב הגורמים (השלמת מילים) (question)
+FLOOD-22-001 | main-heading | 'שאלה 5:'
+    GL: שאלה = سؤال
+FLOOD-22-002 | body-text | 'איזה שילוב יוצר את השיטפון החזק והמסוכן ביותר?'
+FLOOD-22-003 | body-text | 'השלימו את המילים החסרות בקטע באמצעות גרירת מילים מהמחסן.'
+    GL: השלימו את המילים החסרות = أكملوا الكلمات الناقصة
+FLOOD-22-004 | body-text | 'שילוב של '
+FLOOD-22-005 | accessibility-label |  <- 'מקום ריק 1'
+FLOOD-22-006 | body-text | 'וחזק, קרקע חרסיתית, '
+    GL: קרקע = تربة ?
+FLOOD-22-007 | accessibility-label |  <- 'מקום ריק 2'
+FLOOD-22-008 | body-text | 'גדולים, וקניון צר יוצר תנאים מתאימים לשיטפון.'
+FLOOD-22-009 | body-text | 'גשם חזק מוריד כמות גדולה של מים ב'
+    GL: כמות = كمية; מים = ماء; גשם = مطر ?
+FLOOD-22-010 | accessibility-label | 'מקום ריק 3'
+FLOOD-22-011 | body-text |  <- ', אך הקרקע החרסיתית כמעט אינה מאפשרת '
+FLOOD-22-012 | accessibility-label |  <- 'מקום ריק 4'
+FLOOD-22-013 | body-text | 'ולכן רוב המים זורמים על פני השטח. כשהמים מתנקזים אל '
+FLOOD-22-014 | accessibility-label |  <- 'מקום ריק 5'
+FLOOD-22-015 | body-text | 'הם מצטברים במהירות '
+FLOOD-22-016 | accessibility-label |  <- 'מקום ריק 6'
+FLOOD-22-017 | body-text |  <- ' מה שמוביל ל'
+FLOOD-22-018 | accessibility-label | 'מקום ריק 7'
+FLOOD-22-019 | body-text |  <- ' ופתאומית וליצירת שיטפון.'
+    GL: שיטפון = فيضان مفاجئ ?
+FLOOD-22-020 | accessibility-label | 'מחסן מילים'
+FLOOD-22-021 | button-label | 'במקום צר'
+FLOOD-22-022 | button-label | 'נחל צר'
+    GL: נחל = واد ?
+FLOOD-22-023 | button-label | 'גשם קצר'
+    GL: גשם = مطر ?
+FLOOD-22-024 | button-label | 'הפרשי גובה'
+    GL: גובה = الارتفاع
+FLOOD-22-025 | button-label | 'חלחול'
+FLOOD-22-026 | button-label | 'זמן קצר'
+    GL: זמן = الزمن
+FLOOD-22-027 | button-label | 'זרימה חזקה'
+    GL: זרימה = جريان ?; חזקה = قوّة
+FLOOD-22-028 | button-label |  = same as FLOOD-05-024 'האם צדקתי?'
+FLOOD-22-029 | retry-feedback | 'נסו שוב!'
+FLOOD-22-030 | retry-feedback | 'חלק מהמילים עדיין אינן במקום המתאים. קראו כל משפט עם המילה שבחרתם ובדקו אם הוא הגיוני.'
+FLOOD-22-031 | correct-feedback |  = same as FLOOD-05-027 'צדקת!'
+FLOOD-22-032 | incorrect-feedback |  = same as FLOOD-05-029 'זו טעות, כל הכבוד על הניסיון.'
+FLOOD-22-033 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-22-034 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-23  סרטון – כך עובדים מדענים (video)
+FLOOD-23-001 | video-caption | 'מדענים ומדעניות מתחילים לחקור בדיוק כמו שאתם פעלתם בלומדה.'
+    GL: מתחילים = هيّا نبدأ
+FLOOD-23-002 | video-caption | 'הם מעלים השערות להסבר אפשרי של תופעות'
+    GL: תופעות = ظواهر
+FLOOD-23-003 | video-caption | 'ובוחרים את הדרך המתאימה לבדיקת ההשערה.'
+FLOOD-23-004 | accessibility-label |  = same as FLOOD-02-029 'הפעלת הסרטון'
+FLOOD-23-005 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-23-006 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-24  שאלה 6 – סדר שלבי החקר (question)
+FLOOD-24-001 | main-heading | 'שאלה 6:'
+    GL: שאלה = سؤال
+FLOOD-24-002 | body-text | 'כדי להבין את ההסבר לתופעת השיטפונות בנגב חקרנו את התופעה בתהליך מסודר.'
+FLOOD-24-003 | body-text | 'השלבים התבלבלו. גררו את המשפטים למקום המתאים לצד המספרים,'
+    GL: גררו = جرّوا
+FLOOD-24-004 | body-text | 'וסדרו אותם לפי סדר שלבי החקר – מהשלב הראשון ועד לשלב האחרון.'
+    GL: סדר = ترتيب
+FLOOD-24-005 | body-text | 'תיאור השלב'
+FLOOD-24-006 | body-text | 'מספר השלב'
+    GL: מספר = عدد
+FLOOD-24-007 | accessibility-label | 'שלב 1'
+    GL: שלב = مرحلة
+FLOOD-24-008 | accessibility-label | 'שלב 2'
+    GL: שלב = مرحلة
+FLOOD-24-009 | accessibility-label | 'שלב 3'
+    GL: שלב = مرحلة
+FLOOD-24-010 | accessibility-label | 'שלב 4'
+    GL: שלב = مرحلة
+FLOOD-24-011 | accessibility-label | 'שלב 5'
+    GL: שלב = مرحلة
+FLOOD-24-012 | accessibility-label | 'משפטים'
+FLOOD-24-013 | button-label | 'מעלים השערות על הגורמים המרכזיים של התופעה (כמות מים, רוחב נחל, סוג קרקע).'
+    GL: קרקע = تربة ?; רוחב = عرض; כמות = كمية; מים = ماء; נחל = واد ?
+FLOOD-24-014 | button-label | 'משתמשים במודל מתאים לחקירת הגורם לתופעה (גרף, איור, הדמיה).'
+    GL: הדמיה = محاكاة; גרף = خطّ بيانيّ
+FLOOD-24-015 | button-label | 'אוספים נתונים ממודלים שונים (גובה מים, מהירות זרימה, זמן מילוי).'
+    GL: מהירות = السرعة; זרימה = جريان ?; גובה = الارتفاع; מים = ماء; זמן = الزمن
+FLOOD-24-016 | button-label | 'משווים בין תוצאות המודל לבין ראיות מהמציאות.'
+    GL: ראיות = أدلّة
+FLOOD-24-017 | button-label | 'מסיקים מסקנות ומסבירים אותן בעזרת המודלים המתאימים.'
+FLOOD-24-018 | button-label |  = same as FLOOD-05-024 'האם צדקתי?'
+FLOOD-24-019 | retry-feedback |  = same as FLOOD-22-029 'נסו שוב!'
+FLOOD-24-020 | retry-feedback | 'היזכרו בהשערות ובאופן הבדיקה שלהן.'
+FLOOD-24-021 | correct-feedback |  = same as FLOOD-05-027 'צדקת!'
+FLOOD-24-022 | correct-feedback | 'מתחילים מהעלאת ההשערות, דרך הבדיקה ואיסוף הנתונים, ועד להשוואת התוצאות והסקת המסקנות.'
+    GL: מתחילים = هيّا نبدأ; דרך = طريقة
+FLOOD-24-023 | incorrect-feedback |  = same as FLOOD-05-029 'זו טעות, כל הכבוד על הניסיון.'
+FLOOD-24-024 | incorrect-feedback |  = same as FLOOD-24-022 'מתחילים מהעלאת ההשערות, דרך הבדיקה ואיסוף הנתונים, ועד להשוואת התוצאות והסקת המסקנות.'
+FLOOD-24-025 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-24-026 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-25  שאלה 7 – מדוע משתמשים במודלים (question)
+FLOOD-25-001 | main-heading | 'שאלה 7:'
+    GL: שאלה = سؤال
+FLOOD-25-002 | body-text | 'מדוע מדענים משתמשים במודלים כמו גרפים, איורים וניסויי הדמיה?'
+    GL: הדמיה = محاكاة
+FLOOD-25-003 | body-text |  = same as FLOOD-05-012 'סמנו את התשובה הנכונה.'
+FLOOD-25-004 | accessibility-label |  = same as FLOOD-05-013 'אפשרויות תשובה'
+FLOOD-25-005 | body-text | 'כדי להחליף את כל הניסויים האמיתיים ולא לבדוק מה קורה בטבע.'
+FLOOD-25-006 | body-text | 'כדי לייצג תופעות ותהליכים ולחקור אותם גם כאשר קשה לצפות בהם במציאות.'
+    GL: תופעות = ظواهر
+FLOOD-25-007 | body-text | 'כדי להבטיח שההשערה תהייה נכונה ושהניסוי יצליח.'
+FLOOD-25-008 | body-text | 'כדי לבדוק את ההשערות בזמן שבו התופעה מתרחשת בסביבה הטבעית.'
+FLOOD-25-009 | button-label |  = same as FLOOD-05-024 'האם צדקתי?'
+FLOOD-25-010 | retry-feedback | 'חשבו מדוע השתמשנו בגרפים, באיורים ובהדמיות כדי לחקור את השיטפונות.'
+FLOOD-25-011 | retry-feedback | 'מה המודלים אפשרו לנו לעשות שלא תמיד אפשר לעשות במציאות?'
+FLOOD-25-012 | correct-feedback |  = same as FLOOD-05-027 'צדקת!'
+FLOOD-25-013 | correct-feedback | 'מודלים מאפשרים לנו לייצג ולחקור תופעות ותהליכים גם כאשר קשה או מסוכן לצפות בהם ישירות במציאות.'
+    GL: תופעות = ظواهر
+FLOOD-25-014 | incorrect-feedback |  = same as FLOOD-05-029 'זו טעות, כל הכבוד על הניסיון.'
+FLOOD-25-015 | incorrect-feedback |  = same as FLOOD-25-013 'מודלים מאפשרים לנו לייצג ולחקור תופעות ותהליכים גם כאשר קשה או מסוכן לצפות בהם ישירות במציאות.'
+FLOOD-25-016 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-25-017 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-26  שאלה 8 – מדוע חשוב היה להתנסות (question)
+FLOOD-26-001 | main-heading | 'שאלה 8:'
+    GL: שאלה = سؤال
+FLOOD-26-002 | body-text | 'מדוע חשוב היה להתנסות בלומדה הזו?'
+FLOOD-26-003 | body-text | 'סמנו את כל התשובות הנכונות.'
+FLOOD-26-004 | accessibility-label |  = same as FLOOD-05-013 'אפשרויות תשובה'
+FLOOD-26-005 | body-text | 'כדי להבין שאפשר להיעזר במודלים כדי לחקור גורמים שקשה לצפות בהם במציאות.'
+    GL: גורמים = عوامل
+FLOOD-26-006 | body-text | 'כדי לדעת לנבא בדיוק כמה גשם ירד בכל יום בלי להשתמש בתחזית.'
+    GL: גשם = مطر ?; יום = يوم
+FLOOD-26-007 | body-text | 'כדי להבין שתופעות טבע הן מורכבות ונגרמות משילוב של כמה גורמים.'
+    GL: גורמים = عوامل
+FLOOD-26-008 | body-text | 'כדי להבין איך תהליכים בטבע משפיעים על סביבות החיים.'
+    GL: תהליכים = عمليّات ?
+FLOOD-26-009 | body-text | 'כדי להבין מדוע חשוב לציית להנחיות אזהרה ובטיחות בזמן שיטפונות.'
+FLOOD-26-010 | button-label |  = same as FLOOD-05-024 'האם צדקתי?'
+FLOOD-26-011 | retry-feedback |  = same as FLOOD-05-025 'זו אינה התשובה.'
+FLOOD-26-012 | retry-feedback | 'אילו סעיפים נוספים מתאימים?'
+FLOOD-26-013 | retry-feedback | 'אתם בכיוון הנכון!'
+FLOOD-26-014 | retry-feedback | 'יש תשובות נכונות נוספות. אילו סעיפים נוספים מתאימים?'
+FLOOD-26-015 | correct-feedback |  = same as FLOOD-05-027 'צדקת!'
+FLOOD-26-016 | correct-feedback | 'ההתנסות בלומדה הראתה כיצד אפשר להיעזר במודלים כדי לחקור גורמים ותהליכים שקשה לצפות בהם ישירות במציאות.'
+    GL: גורמים = عوامل
+FLOOD-26-017 | partial-feedback | 'זו תשובה חלקית.'
+    GL: זו תשובה חלקית = هذه إجابة جزئيّة
+FLOOD-26-018 | partial-feedback |  = same as FLOOD-26-016 'ההתנסות בלומדה הראתה כיצד אפשר להיעזר במודלים כדי לחקור גורמים ותהליכים שקשה לצפות בהם ישירות במציאות.'
+FLOOD-26-019 | incorrect-feedback |  = same as FLOOD-05-029 'זו טעות, כל הכבוד על הניסיון.'
+FLOOD-26-020 | incorrect-feedback |  = same as FLOOD-26-016 'ההתנסות בלומדה הראתה כיצד אפשר להיעזר במודלים כדי לחקור גורמים ותהליכים שקשה לצפות בהם ישירות במציאות.'
+FLOOD-26-021 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+FLOOD-26-022 | accessibility-label |  = same as FLOOD-02-031 'המשך'
+
+## FLOOD-27  סיום (finish)
+FLOOD-27-001 | body-text | 'בסוף היום כבר החלו השמיים להתבהר. הילדים ידעו שאמנם הטיול נדחה,'
+FLOOD-27-002 | body-text | 'אך עוד יגיע הרגע שבו יוכלו לצאת למדבר ולראות את החלמוניות במלוא הדרן.'
+FLOOD-27-003 | body-text | 'הם יצאו הביתה נרגשים ומלאי ציפייה – עכשיו הם כבר יודעים לא רק איך נראות החלמוניות,'
+FLOOD-27-004 | body-text | 'אלא גם כיצד נוצרים שיטפונות במדבר.'
+FLOOD-27-005 | button-label | 'סיימתי'
+    GL: סיימתי = انتهيت
+FLOOD-27-006 | accessibility-label |  = same as FLOOD-02-030 'חזרה'
+
+## FLOOD-28  חזרה למודל (finish)
+FLOOD-28-001 | body-text | 'כעת חזרו אל המודל, '
+FLOOD-28-002 | body-text |  <- 'לחצו על הכפתור "העמוד הבא"'
+    GL: לחצו על הכפתור = انقروا على الزرّ; הבא = التالي
+FLOOD-28-003 | body-text | 'וענו על השאלות.'
+FLOOD-28-004 | button-label | 'סגירת הלומדה'
+FLOOD-28-005 | body-text | 'אפשר לסגור את החלון הזה.'

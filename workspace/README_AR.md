@@ -3,6 +3,11 @@
 `STEM-Flood-AR` is **generated** by `rebuild-ar.sh` from the pinned Hebrew source and the Arabic translation. Never edit the
 build: every edit goes in one of the masters below, then `bash rebuild-ar.sh` (about 30 s).
 
+Status 2026-11-30: **moved to the client Hebrew (QA v9)** and the Arabic reviewer's round applied (see `he-source.txt`,
+`translation/reviewer-2026-11-29.md`). 523 of 523 strings placed (520 exact, 3 with `{n}`), 0 flagged, ERROR 0, CHECK 17
+(caption and label fragments; reviewer's own openers), layout QA 0 clipped / 0 spill / 0 off-canvas. Placeholders at the v9
+video lengths. Ending: the back-to-Moodle screen (Yael, 2026-11-30; v9's score window is in the code but never shows). Not uploaded to the QA system, not synced to the repo.
+
 Status 2026-11-24: first Arabic build, **without the narrated videos**. 492 of 492 strings placed (489 exact, 3 with `{n}`),
 0 flagged, `styles.css` identical to the Hebrew, no Hebrew left on screen except the artwork listed in `ASSET_LOCALIZATION.md`.
 Translated with the `stem-lomda-ar-translate` skill (ERROR 0, 15 CHECKs all explained in the notes, teacher read), built with

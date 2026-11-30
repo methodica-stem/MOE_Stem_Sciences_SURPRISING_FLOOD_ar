@@ -1,0 +1,8 @@
+{
+ "_note": "Lengths of the v9 Hebrew narrated videos (QA system, 2026-11-19), read in the browser 2026-11-30. he-source/assets/videos still holds the October cuts of these five files; the Arabic build never ships them (placeholders / Arabic videos replace them).",
+ "video-intro.mp4": 94.38,
+ "video-model.mp4": 18.54,
+ "video-test.mp4": 9.02,
+ "video-flow.mp4": 36.44,
+ "video-scientists.mp4": 11.10
+}

@@ -13,13 +13,11 @@ APPLETS = ["channels-demo", "flood-lab", "rain-graph", "soil-test"]
 
 # (file key, old, new, expected count). Keys: html, js, or an applet name.
 FIXES = [
-    # Q5 cloze: the Hebrew text keeps a Latin comma between a blank and the line break (',<br>' after blanks 4 and 5);
-    # it is made the Arabic comma. The comma is a text node outside every translation unit.
-    ("html", '</span>,<br>', '</span>،<br>', 2),
-    # Screen 9 narration: the Hebrew breaks its first sentences into short lines; the Arabic bubble is wider and lets them
-    # flow, so the text is three lines (the break before the bold sentence stays). Round 3, 2026-11-24.
-    ("html", 'بزيادة<br>أحداث', 'بزيادة أحداث', 1),
-    ("html", 'فقط<br>فيضانات', 'فقط فيضانات', 1),
+    # A Latin comma between an element and a line break (',<br>' after Q5 blanks 4 and 5, and after the 7% on the
+    # screen 7 diagram, v9) is made the Arabic comma. The comma is a text node outside every translation unit.
+    ("html", '</span>,<br>', '</span>،<br>', 3),
+    # (Round 3 removed two line breaks inside the screen 9 bubble text; the v9 Hebrew rewrote that text as two sentences
+    # with no breaks inside them, so those fixes were dropped on 2026-11-30.)
 ]
 for a in APPLETS:
     # the applet is a separate document: Arabic language, then the Arabic typeface and line-height AFTER its own

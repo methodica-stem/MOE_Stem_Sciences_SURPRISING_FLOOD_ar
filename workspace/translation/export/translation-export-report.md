@@ -1,8 +1,8 @@
 # Translation export — flood
 
-- units: **492** in 29 screen groups
+- units: **523** in 29 screen groups
 - prefix: `FLOOD` · file: `flood.xlf`
-- by role: body-text 182, accessibility-label 120, other 36, button-label 36, video-caption 34, popup-content 23, retry-feedback 18, correct-feedback 15, incorrect-feedback 15, main-heading 11, partial-feedback 2
+- by role: body-text 189, accessibility-label 127, video-caption 45, other 35, button-label 35, popup-content 24, incorrect-feedback 21, retry-feedback 18, correct-feedback 15, main-heading 12, partial-feedback 2
 
 ## Sweeps
 

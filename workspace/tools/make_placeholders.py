@@ -15,6 +15,7 @@ they replace the placeholders, and nothing else changes.
 Not touched: the silent simulation clips (KEEP / KEEP_PREFIX): channels-flow, soil-test and the nine lab-* clips.
 """
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -54,7 +55,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--lengths", help="JSON {video file name: seconds}: use these lengths instead of the files in --src "
+                                      "(when he-source holds an older cut of a narrated video)")
     a = ap.parse_args()
+    lengths = json.load(open(a.lengths, encoding="utf-8")) if a.lengths else {}
     pos = posters(os.path.join(a.src, "index.html"))
     vdir, adir = os.path.join(a.out, "videos"), os.path.join(a.out, "audio")
     os.makedirs(vdir, exist_ok=True)
@@ -64,7 +68,7 @@ def main():
         if not f.endswith(".mp4") or f in KEEP or f.startswith(KEEP_PREFIX):
             continue
         src = os.path.join(a.src, "assets", "videos", f)
-        d = duration(src)
+        d = float(lengths[f]) if f in lengths else duration(src)
         poster = os.path.join(a.src, pos[f])
         out = os.path.join(vdir, f)
         subprocess.run([FFMPEG, "-y", "-v", "error", "-loop", "1", "-framerate", "5", "-i", poster,

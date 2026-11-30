@@ -41,7 +41,7 @@
     flex-shrink:0;
     transform-origin:center center;
     display:grid;
-    grid-template-rows:96px 1fr;
+    grid-template-rows:150px 1fr;
     grid-template-columns:390px 1fr;
     background:var(--panel);
     border-radius:18px;
@@ -59,7 +59,7 @@
     border-bottom:3px solid #0b2140;
   }
   header h1{margin:0; font-size:36px; font-weight:800; letter-spacing:-.3px; line-height:1.1;}
-  header p{margin:4px 0 0; font-size:19px; font-weight:500; color:#c9d8ee;}
+  header p{margin:6px 0 0; font-size:26px; font-weight:600; color:#d6e3f5;}
   #reset{
     position:absolute; left:22px; top:50%; transform:translateY(-50%);
     display:flex; align-items:center; gap:8px;
@@ -114,8 +114,8 @@
   }
   .screen.ready .ph-icon{border-style:solid; border-color:#7fb2ec; background:rgba(127,178,236,.18); animation:breathe 1.8s ease-in-out infinite;}
   @keyframes breathe{0%,100%{transform:scale(1);} 50%{transform:scale(1.07);}}
-  .ph-title{margin:0; font-size:26px; font-weight:800; color:#fff;}
-  .ph-sub{margin:0; font-size:18px; font-weight:500; color:#a9c0de; max-width:440px; line-height:1.4;}
+  .ph-title{margin:0; font-size:36px; font-weight:800; color:#fff;}
+  .ph-sub{margin:0; font-size:27px; font-weight:600; color:#c3d4ea; max-width:600px; line-height:1.35;}
 
   /* פקדי סרטון */
   .vbtn{
@@ -226,19 +226,19 @@
     flex:1;
     background:#fff;
     border-radius:18px;
-    padding:14px 16px 16px;
+    padding:12px 16px 14px;
     box-shadow:0 2px 8px -2px rgba(15,23,42,.12);
-    display:flex; flex-direction:column; gap:12px;
+    display:flex; flex-direction:column; gap:10px;
   }
   .intro{margin:0 0 2px; font-size:17px; font-weight:600; line-height:1.4; color:var(--ink);}
   .cat{display:flex; flex-direction:column; gap:8px;}
   .cat-head{
-    height:40px;
+    height:48px;
     display:flex; align-items:center; gap:10px;
     padding:0 12px 0 6px;
     border-radius:11px;
     color:#fff;
-    font-size:20px; font-weight:800;
+    font-size:27px; font-weight:800;   /* enlarged (developer) */
   }
   .cat-head svg{flex-shrink:0;}
   .cat-head .num{
@@ -258,7 +258,7 @@
   .opts{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
   .opt{
     position:relative;
-    height:104px;
+    height:88px;   /* was 100: room for the enlarged texts so the run button keeps its size and margin (developer) */
     padding:0;
     border:3px solid transparent;
     border-radius:14px;
@@ -275,7 +275,7 @@
     padding:16px 8px 6px;
     background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0));
     color:#fff;
-    font-size:21px; font-weight:800;
+    font-size:28px; font-weight:800;   /* enlarged (developer) */
     text-shadow:0 1px 3px rgba(0,0,0,.5);
   }
   .opt .check{
@@ -302,7 +302,7 @@
   .opt:focus-visible, button:focus-visible{outline:3px solid #f59e0b; outline-offset:2px;}
 
   .run-wrap{display:flex; flex-direction:column; gap:6px;}
-  #run-hint{margin:0; text-align:center; font-size:16px; font-weight:600; color:var(--ink-2); height:20px;}
+  #run-hint{margin:0; text-align:center; font-size:22px; font-weight:700; color:var(--ink-2); height:28px; line-height:28px;}
   #run{
     height:62px;
     display:flex; align-items:center; justify-content:center; gap:12px;
@@ -335,7 +335,8 @@
 
   <header>
     <h1>مختبر الفيضانات المفاجئة – ماذا سيحدث في واديكم؟</h1>
-    <p>جرّبوا توليفات مختلفة – هل ستحصلون في كلّ مرّة على النتيجة نفسها؟</p>
+    <p>جرّبوا طرق دمج مختلفة – هل ستحصلون في كلّ مرّة على النتيجة نفسها؟</p>
+    <p>اختاروا خيارا واحدا في كلّ عامل، ثمّ انقروا على "تشغيل" وشاهدوا ما يحدث في الوادي.</p>
   </header>
 
   <!-- ===================== במה ===================== -->
@@ -348,7 +349,7 @@
           <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#dbe6f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z" fill="#dbe6f5"/></svg>
         </div>
         <p class="ph-title" id="ph-title">هنا سترون ما يحدث في الوادي</p>
-        <p class="ph-sub" id="ph-sub">اختاروا خيارا واحدا في كلّ عامل من العوامل الثلاثة، وانقروا على "تشغيل"</p>
+        <p class="ph-sub" id="ph-sub">اختاروا خيارا واحدا في كلّ عامل من العوامل الثلاثة،<br>وانقروا على "تشغيل"</p>
       </div>
 
       <div class="progress"><i id="prog"></i></div>
@@ -368,8 +369,6 @@
   <!-- ===================== פאנל בחירה ===================== -->
   <aside>
     <div class="choices">
-      <p class="intro">اختاروا خيارا واحدا في كلّ عامل، ثمّ انقروا على "تشغيل" وشاهدوا ما يحدث في الوادي.</p>
-
       <div class="cat" data-cat="rain">
         <div class="cat-head" id="h-rain">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 15H7a4.5 4.5 0 1 1 1.1-8.86A6 6 0 0 1 19.5 8a3.5 3.5 0 0 1-2 7z" fill="rgba(255,255,255,.25)"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg>
@@ -550,15 +549,15 @@
       runBtn.classList.toggle('pulse', n===3);
       runHint.textContent = n<3 ? 'اخترتم '+n+' من أصل 3 عوامل' : 'جاهزون! انقروا على "تشغيل"';
       $('ph-title').textContent = n<3 ? 'هنا سترون ما يحدث في الوادي' : 'كلّ شيء جاهز!';
-      $('ph-sub').textContent = n<3 ? 'اختاروا خيارا واحدا في كلّ عامل من العوامل الثلاثة، وانقروا على "تشغيل"' : 'انقروا على "تشغيل" لتروا ما سيحدث في الوادي';
+      $('ph-sub').innerHTML = n<3 ? 'اختاروا خيارا واحدا في كلّ عامل من العوامل الثلاثة،<br>وانقروا على "تشغيل"' : 'انقروا على "تشغيل" لتروا ما سيحدث في الوادي';
     } else if (mode==='playing'){
       runBtn.disabled = true; runBtn.classList.remove('pulse','again');
       runLabel.textContent='التجربة قيد التشغيل...'; $('run-icon').style.display='none';
       runHint.textContent='شاهدوا ما يحدث في الوادي';
     } else {
       runBtn.disabled = false; runBtn.classList.add('again'); runBtn.classList.remove('pulse');
-      runLabel.textContent='جرّبوا توليفة أخرى'; $('run-icon').style.display='none';
-      runHint.textContent='اختاروا توليفة جديدة وقارنوا';
+      runLabel.textContent='جرّبوا دمجا آخر'; $('run-icon').style.display='none';
+      runHint.textContent='اختاروا دمجا جديدا وقارنوا';
     }
   }
 

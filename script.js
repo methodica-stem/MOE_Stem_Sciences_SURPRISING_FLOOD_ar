@@ -166,6 +166,8 @@ window.addEventListener('message', function (e) {
     goTo(d.screen);
   } else if (d.type === 'APPLET_STARTED') {
     onAppletStarted(e.source);
+  } else if (d.type === 'APPLET_DONE') {
+    onAppletDone(e.source);
   }
 });
 
@@ -346,8 +348,10 @@ document.addEventListener('click', function (e) {
   if ((el = t.closest('.q-opt'))) { qSelect(el); return; }
   if ((el = t.closest('.btn-check'))) { checkAnswer(screenOf(el)); return; }
   if ((el = t.closest('.tile'))) { revealTile(el); return; }
+  if ((el = t.closest('[data-reopen-close]'))) { const open = document.querySelector('.reopen-btn.is-open'); if (open) toggleReopen(open); else closeAllOverlays(); return; }
+  if ((el = t.closest('[data-show-correct]'))) { showCorrectOnClick(); return; }
   if ((el = t.closest('.reopen-btn'))) { toggleReopen(el); return; }
-  if ((el = t.closest('[data-zoom-src], [data-zoom-clone]'))) { openZoom(el); return; }
+  if ((el = t.closest('[data-zoom-src], [data-zoom-clone], [data-zoom-iframe]'))) { openZoom(el); return; }
   if ((el = t.closest('[data-zoom-close]'))) { closeZoom(); return; }
   if ((el = t.closest('.term'))) { toggleTerm(el); return; }
   if ((el = t.closest('.dnd-chip'))) { dndChipClick(el); return; }
@@ -419,8 +423,8 @@ function initVideo(wrap) {
       if (cue) { capText.textContent = cue.el.textContent; capEl.classList.remove('hidden'); }
       else capEl.classList.add('hidden');
     }
-    // Unlock a little before the real end: in some embeds 'ended' fires late or never.
-    if (!videoEnded[n] && video.duration && video.duration - video.currentTime <= 3) onVideoEnded(n);
+    // The arrow appears only when the video ends (a 0.4 s margin covers embeds where 'ended' fires late or never).
+    if (!videoEnded[n] && video.duration && video.duration - video.currentTime <= 0.4) onVideoEnded(n);
   });
   video.addEventListener('ended', function () { onVideoEnded(n); });
   // "Playing" hides a banner shown over the video; at the end the PLAY button comes back.
@@ -596,8 +600,8 @@ function enterQuestion(s, n) {
   if (st.done) {
     renderFinal(s, cfg, st);
     setCheckable(s, false);
-    showFeedback(st.outcome, cfg.feedback[st.outcome]);
-    revealForwardNav(n);
+    if (!st.revealed || !s.hasAttribute('data-reveal-on-click')) showFeedback(st.outcome, cfg.feedback[st.outcome]);
+    if (!gatedByLink(s, st)) revealForwardNav(n);
     return;
   }
   hideForwardNav(n);
@@ -704,6 +708,25 @@ function checkAnswer(s) {
   showFeedback(outcome, fb[outcome]);
   const hook = HOOKS[cfg.key];
   if (hook && hook.resolved) hook.resolved(s, n, outcome);
+  if (!gatedByLink(s, st)) revealForwardNav(n);
+}
+
+/* A screen marked data-reveal-on-click (question 5): after two wrong answers the correct answer is NOT shown
+   by itself. The feedback says "לחצו כאן לצפייה בתשובה הנכונה"; only the click on "כאן" shows it
+   and only then does the forward arrow appear. */
+function gatedByLink(s, st) {
+  return s.hasAttribute('data-reveal-on-click') && st.outcome === 'wrong2' && !st.revealed;
+}
+function showCorrectOnClick() {
+  const s = screenEl(currentScreen);
+  if (!s) return;
+  const st = qEnsure(s);
+  if (st.revealed || st.outcome !== 'wrong2') return;
+  st.revealed = true;
+  const n = screenNum(s);
+  dndRevealCorrect(s);
+  dndMark(s, true);
+  hideFeedback();
   revealForwardNav(n);
 }
 
@@ -713,8 +736,9 @@ function renderFinal(s, cfg, st, justChecked) {
     if (st.outcome === 'correct') { dndMark(s, true); dndLock(s); return; }
     dndMark(s, false);
     dndLock(s);
+    if (s.hasAttribute('data-reveal-on-click') && !st.revealed) return;   // shown only after the click on "כאן"
     const reveal = function () { dndRevealCorrect(s); dndMark(s, true); };
-    if (justChecked) setTimeout(reveal, 2000); else reveal();
+    if (justChecked && !s.hasAttribute('data-reveal-on-click')) setTimeout(reveal, 2000); else reveal();
     return;
   }
   s.querySelectorAll('.q-opt').forEach(function (o) {
@@ -916,6 +940,11 @@ function computeFinalGrade() { return Math.round(window.lomdaState.score); }
 function enterFinish(s, n) {
   window.lomdaState.DONE[n] = true;
 }
+function closeScoreWindow() {
+  const m = document.querySelector('.score-modal');
+  if (m) m.hidden = true;
+}
+document.addEventListener('click', function (e) { if (e.target.closest('[data-score-close]')) closeScoreWindow(); });
 function finishLomda() {
   const grade = computeFinalGrade();
   try { window.parent.postMessage({ type: 'LOMDA_COMPLETE', score: grade }, '*'); } catch (e) {}
@@ -963,6 +992,8 @@ function updateStepper(s) {
    Applets (iframes). The arrow appears N seconds after the learner starts
    the applet: the applet posts {type:'APPLET_STARTED'} to its parent.
      data-arrow-after="15"        seconds (default 15)
+     data-arrow-after="done"      no timer: the arrow appears when the applet
+                                  posts {type:'APPLET_DONE'} (it finished its interaction)
      data-arrow-trigger="enter"   start counting on entry instead (an
                                   applet that cannot post the message)
    =================================================================== */
@@ -976,12 +1007,28 @@ function enterApplet(s, n) {
 function startAppletTimer(s) {
   const n = screenNum(s);
   if (appletTimer[n] || appletRevealed[n]) return;
+  if (s.getAttribute('data-arrow-after') === 'done') return;
   const sec = parseFloat(s.getAttribute('data-arrow-after') || '15');
   appletTimer[n] = setTimeout(function () {
     appletRevealed[n] = true;
     window.lomdaState.DONE[n] = true;
     if (currentScreen === n) revealForwardNav(n);
   }, sec * 1000);
+}
+function onAppletDone(source) {
+  // The applet's own iframe, or an enlarged copy of it opened from the zoom icon (same screen).
+  let s = null;
+  document.querySelectorAll('.screen[data-type="applet"] iframe').forEach(function (f) {
+    if (f.contentWindow === source) s = screenOf(f);
+  });
+  const big = document.querySelector('#img-zoom-body iframe');
+  if (!s && big && big.contentWindow === source) s = document.querySelector('.screen.active');
+  if (!s) return;
+  const n = screenNum(s);
+  if (appletRevealed[n]) return;
+  appletRevealed[n] = true;
+  window.lomdaState.DONE[n] = true;
+  if (currentScreen === n) revealForwardNav(n);
 }
 function onAppletStarted(source) {
   document.querySelectorAll('.screen[data-type="applet"] iframe').forEach(function (f) {
@@ -1026,9 +1073,18 @@ function openZoom(btn) {
   const modal = document.getElementById('img-zoom-modal');
   const body = document.getElementById('img-zoom-body');
   body.innerHTML = '';
+  const panel = modal.querySelector('.img-zoom-panel');
+  const frameSrc = btn.getAttribute('data-zoom-iframe');
+  panel.classList.toggle('bare', !!frameSrc);
   const cloneSel = btn.getAttribute('data-zoom-clone');
   const srcBlock = cloneSel && screenOf(btn) && screenOf(btn).querySelector(cloneSel);
-  if (srcBlock) {
+  if (frameSrc) {
+    // A live applet: a fresh copy of it, enlarged to nearly the whole screen.
+    const fr = document.createElement('iframe');
+    fr.src = frameSrc; fr.title = btn.getAttribute('aria-label') || '';
+    fr.style.cssText = 'display:block;border:0;width:' + btn.getAttribute('data-zoom-w') + 'px;height:' + btn.getAttribute('data-zoom-h') + 'px';
+    body.appendChild(fr);
+  } else if (srcBlock) {
     // A live HTML graph: show an enlarged copy (its text stays text).
     const copy = srcBlock.cloneNode(true);
     copy.classList.add('zoom-clone');
